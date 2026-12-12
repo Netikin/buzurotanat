@@ -110,17 +110,6 @@ window.BuzuCardLinha = (function () {
     return [du, sab, dom];
   }
 
-  function textoOperacaoResumo(linha) {
-    if (linha.tipo === 'noturna') return 'Madrugada (0h às 4h)';
-    const dias = linha.dias_disponiveis || ['dias_uteis_sabados'];
-    const u = dias.includes('dias_uteis_sabados');
-    const d = dias.includes('domingos_feriados');
-    if (u && d) return 'Todos os dias';
-    if (u) return 'Dias úteis e sáb.';
-    if (d) return 'Dom. e feriados';
-    return 'Consultar edital';
-  }
-
   function desenharCard(canvas, dados) {
     const { linha, categoria, regiao, kmTotal, ruasIda } = dados;
     const ctx = canvas.getContext('2d');
@@ -163,7 +152,7 @@ window.BuzuCardLinha = (function () {
     ctx.fillText('Rota', padX + 132, 79);
 
     // Selo superior direito
-    const seloTopo = 'NOVA REDE • NATAL 2026';
+    const seloTopo = 'NOVA REDE DE ÔNIBUS • NATAL';
     ctx.font = '800 22px "Nunito", system-ui, sans-serif';
     const wSelo = ctx.measureText(seloTopo).width + 44;
     retanguloArredondado(ctx, LARGURA - padX - wSelo, 56, wSelo, 44, 22);
@@ -246,16 +235,19 @@ window.BuzuCardLinha = (function () {
     const hFicha = 122;
     const kmTexto = kmTotal > 0 ? `${kmTotal.toFixed(2).replace('.', ',')} km` : 'Em atualização';
     const veiculoTexto = linha.operacao?.veiculo || 'Padrão acessível';
+    const U = window.BuzuUtils;
+    const valorTarifa = U ? U.formatarReais(U.tarifaPadrao()) : 'R$ 5,20';
+    const nomeEmpresa = linha.empresa ? String(linha.empresa).trim() : '';
     const fichas = [
       // o card é uma imagem compartilhada: mostra a regra, não o valor do dia em que foi gerado
-      window.BuzuUtils?.linhaTemTarifaZeroSempre(linha)
-        ? { rotulo: 'Tarifa Zero (todos os dias)', valor: 'Grátis', destaque: true }
-        : window.BuzuUtils?.domingoGratis() && window.BuzuUtils?.linhaOperaAosDomingos(linha)
-          ? { rotulo: 'Tarifa • domingo grátis', valor: window.BuzuUtils ? window.BuzuUtils.formatarReais(window.BuzuUtils.tarifaPadrao()) : 'R$ 5,20', destaque: true }
-          : { rotulo: 'Tarifa', valor: window.BuzuUtils ? window.BuzuUtils.formatarReais(window.BuzuUtils.tarifaPadrao()) : 'R$ 5,20', destaque: true },
+      U?.linhaTemTarifaZeroSempre(linha)
+        ? { rotulo: 'Tarifa', valor: 'Grátis', destaque: true, pilula: 'Todos os dias' }
+        : U?.domingoGratis() && U?.linhaOperaAosDomingos(linha)
+          ? { rotulo: 'Tarifa (segunda a sábado)', valor: valorTarifa, destaque: true, pilula: 'Domingo: grátis' }
+          : { rotulo: 'Tarifa', valor: valorTarifa, destaque: true },
+      { rotulo: 'Empresa operadora', valor: nomeEmpresa || 'A definir na licitação', empresa: true },
       { rotulo: 'Extensão (ida e volta)', valor: kmTexto },
-      { rotulo: 'Tipo de ônibus', valor: veiculoTexto },
-      { rotulo: 'Funcionamento', valor: textoOperacaoResumo(linha) }
+      { rotulo: 'Tipo de ônibus', valor: veiculoTexto }
     ];
 
     fichas.forEach((item, idx) => {
@@ -277,10 +269,44 @@ window.BuzuCardLinha = (function () {
       ctx.fillStyle = COR_SUB;
       ctx.fillText(item.rotulo, x + 28, y + 24);
 
+      if (item.empresa) {
+        // nome da empresa em até duas linhas, com uma faixa na cor da linha à esquerda
+        ctx.save();
+        retanguloArredondado(ctx, x, y, wCard, hFicha, 24);
+        ctx.clip();
+        ctx.fillStyle = corLinha;
+        ctx.fillRect(x, y, 10, hFicha);
+        ctx.restore();
+        ctx.font = '900 30px "Nunito", system-ui, sans-serif';
+        let linhasEmp = quebrarLinhas(ctx, item.valor, wCard - 56, 2);
+        if (linhasEmp.length > 1) {
+          ctx.font = '900 25px "Nunito", system-ui, sans-serif';
+          linhasEmp = quebrarLinhas(ctx, item.valor, wCard - 56, 2);
+        }
+        ctx.fillStyle = COR_TINTA;
+        linhasEmp.forEach((ln, i) => ctx.fillText(ln, x + 28, (linhasEmp.length > 1 ? y + 56 : y + 64) + i * 30));
+        return;
+      }
+
       ctx.font = item.destaque ? '900 42px "Nunito", system-ui, sans-serif' : '900 30px "Nunito", system-ui, sans-serif';
       ctx.fillStyle = COR_TINTA;
       const valLinhas = quebrarLinhas(ctx, item.valor, wCard - 56, 1);
       ctx.fillText(valLinhas[0] || '—', x + 28, item.destaque ? y + 58 : y + 64);
+
+      if (item.pilula) {
+        // "Domingo: grátis" ao lado do valor, em verde, para não confundir com o preço
+        const wValor = ctx.measureText(valLinhas[0] || '').width;
+        ctx.font = '900 21px "Nunito", system-ui, sans-serif';
+        const wPil = ctx.measureText(item.pilula).width + 28;
+        const xPil = Math.min(x + 28 + wValor + 16, x + wCard - 20 - wPil);
+        retanguloArredondado(ctx, xPil, y + 62, wPil, 36, 18);
+        ctx.fillStyle = '#16A34A';
+        ctx.fill();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(item.pilula, xPil + 14, y + 81);
+        ctx.textBaseline = 'top';
+      }
     });
 
     yAtual += hFicha * 2 + gap + 30;
@@ -416,9 +442,7 @@ window.BuzuCardLinha = (function () {
     ctx.textAlign = 'right';
     ctx.font = '800 21px "Nunito", system-ui, sans-serif';
     ctx.fillStyle = '#A9BCD6';
-    const empCard = linha.empresa ? `Operação: ${String(linha.empresa).trim()}` : 'Edital CP 11.001/2026 (STTU)';
-    const empLinhas = quebrarLinhas(ctx, empCard, 460, 1);
-    ctx.fillText(empLinhas[0] || 'Edital CP 11.001/2026 (STTU)', LARGURA - padX, yRodape + 40);
+    ctx.fillText('Dados do edital da STTU', LARGURA - padX, yRodape + 40);
     ctx.font = '700 20px "Nunito", system-ui, sans-serif';
     ctx.fillText('Portal independente • BuzuRota Natal', LARGURA - padX, yRodape + 76);
   }
