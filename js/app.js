@@ -1844,19 +1844,48 @@
   }
 
   /** Ficha "Tarifa" da página da linha: valor de hoje + a regra da Tarifa Zero que vale para ela */
+  /** Tarifa da linha: valor de hoje em destaque e, embaixo, a regra da semana em duas linhas simples */
   function fichaTarifaHtml(linha) {
     const U = window.BuzuUtils;
+    const esc = U.escaparHtml;
     const t = U.tarifaDaLinha(linha);
-    let sub = '';
+    const valorPadrao = U.formatarReais(U.tarifaPadrao());
+    if (t.motivo === 'sempre') {
+      return `<div class="ficha__item ficha__item--largo ficha__item--tarifa"><span class="ficha__rotulo">Tarifa</span><span class="ficha__valor ficha__valor--grande">Grátis</span><small class="ficha__sub">Tarifa Zero: esta linha não cobra passagem em nenhum dia.</small></div>`;
+    }
+    const temDomingoGratis = U.domingoGratis() && U.linhaOperaAosDomingos(linha);
+    if (!temDomingoGratis) {
+      return `<div class="ficha__item ficha__item--largo ficha__item--tarifa"><span class="ficha__rotulo">Tarifa</span><span class="ficha__valor ficha__valor--grande">${valorPadrao}</span></div>`;
+    }
+    const hojeDomingo = t.motivo === 'domingo';
     const feriado = U.feriadoEmNatal();
-    if (t.motivo === 'sempre') sub = 'Tarifa Zero todos os dias';
-    else if (t.motivo === 'domingo') sub = `Hoje é domingo: Tarifa Zero. Nos outros dias, ${U.formatarReais(U.tarifaPadrao())}`;
-    else if (feriado) sub = `Hoje é feriado (${U.escaparHtml(feriado.nome)}): tarifa normal. ${U.domingoGratis() && U.linhaOperaAosDomingos(linha) ? 'Grátis aos domingos.' : ''}`;
-    else if (U.domingoGratis() && U.linhaOperaAosDomingos(linha)) sub = 'Grátis aos domingos (feriados não)';
-    return `<div class="ficha__item"><span class="ficha__rotulo">Tarifa${t.gratis ? ' <span class="selo-gratis">Grátis</span>' : ''}</span><span class="ficha__valor ficha__valor--grande">${U.formatarReais(t.valor)}</span>${
-      sub ? `<small class="ficha__sub">${sub}</small>` : ''
-    }</div>`;
+    const selHoje = '<span class="tarifa-dias__hoje">hoje</span>';
+    return `<div class="ficha__item ficha__item--largo ficha__item--tarifa">
+          <span class="ficha__rotulo">Tarifa</span>
+          <ul class="tarifa-dias">
+            <li${hojeDomingo ? '' : ' class="eh-hoje"'}><span>Segunda a sábado e feriados${hojeDomingo ? '' : selHoje}</span><strong>${valorPadrao}</strong></li>
+            <li class="tarifa-dias__gratis${hojeDomingo ? ' eh-hoje' : ''}"><span>Domingo${hojeDomingo ? selHoje : ''}</span><strong>Grátis</strong></li>
+          </ul>
+          ${feriado && !hojeDomingo ? `<small class="ficha__sub">Hoje é feriado (${esc(feriado.nome)}): a passagem é cobrada normalmente.</small>` : ''}
+        </div>`;
   }
+
+  /** Empresa operadora em destaque no topo da ficha (leva à página da empresa) */
+  function fichaEmpresaHtml(empresaObj, empresaChave) {
+    const esc = window.BuzuUtils.escaparHtml;
+    if (!empresaObj) {
+      return `<div class="ficha__item ficha__item--largo ficha-empresa ficha-empresa--vazia">
+          <span class="ficha-empresa__icone" aria-hidden="true"><i class="bi bi-building"></i></span>
+          <span class="ficha-empresa__texto"><span class="ficha__rotulo">Empresa operadora</span><span class="ficha__valor">Será definida na licitação</span></span>
+        </div>`;
+    }
+    return `<a href="#/empresa/${encodeURIComponent(empresaChave)}" class="ficha__item ficha__item--largo ficha-empresa" style="--cor-emp:${esc(empresaObj.cor || '#12355B')}">
+          <span class="ficha-empresa__icone" aria-hidden="true"><i class="bi bi-building"></i></span>
+          <span class="ficha-empresa__texto"><span class="ficha__rotulo">Empresa operadora</span><span class="ficha__valor">${esc(empresaObj.nome)}</span></span>
+          <span class="ficha-empresa__mais">Ver empresa <i class="bi bi-chevron-right" aria-hidden="true"></i></span>
+        </a>`;
+  }
+
 
   /** "49 min", "1h38" */
   function formatarDuracaoMin(min) {
@@ -1983,7 +2012,7 @@
           <i class="bi bi-hourglass-split" aria-hidden="true"></i>
           <div>
             <strong>Rota ainda não definida.</strong>
-            Esta linha faz parte da rede de início da concessão (edital da Concorrência nº 11.001/2026),
+            Esta linha faz parte da rede de início da nova concessão (edital da licitação),
             mas o traçado e as paradas ainda não estão disponíveis.
             ${linha.aviso_rota ? window.BuzuUtils.escaparHtml(linha.aviso_rota) : ''}
             Assim que a STTU divulgar a rota, ela será incluída aqui.
@@ -1996,7 +2025,7 @@
           <i class="bi bi-exclamation-triangle" aria-hidden="true"></i>
           <div>
             <strong>Traçado em atualização.</strong>
-            ${window.BuzuUtils.escaparHtml(linha.aviso_rota || 'O edital de 2026 alterou o itinerário desta linha.')}
+            ${window.BuzuUtils.escaparHtml(linha.aviso_rota || 'O edital da nova rede alterou o itinerário desta linha.')}
             ${
               linha.fonte_rota
                 ? 'O traçado será atualizado quando a STTU divulgar a nova rota.'
@@ -2571,68 +2600,9 @@
     const esc = window.BuzuUtils.escaparHtml;
     const corLinha = linha.cor || '#12355B';
     const empresaObj = obterEmpresaDaLinha(linha);
-    const empresaLinha = empresaObj ? empresaObj.nome : '';
     const empresaChave = empresaObj ? chaveDaEmpresa(empresaObj) : '';
-    const linhasEmpresa = empresaObj ? obterLinhasDaEmpresa(empresaObj) : [];
     const vd = op?.viagens_dia || null;
 
-    const blocoEmpresaHtml = empresaObj
-      ? (() => {
-          const loteEmp = empresaObj.lote ? ROTULO_LOTE_EMPRESA[empresaObj.lote] || `Lote ${empresaObj.lote}` : '';
-          const contatos = [
-            empresaObj.telefone
-              ? `<span><i class="bi bi-telephone" aria-hidden="true"></i> ${esc(empresaObj.telefone)}</span>`
-              : '',
-            empresaObj.site && /^https?:\/\//i.test(empresaObj.site)
-              ? `<a href="${esc(empresaObj.site)}" target="_blank" rel="noopener noreferrer"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> Site oficial</a>`
-              : ''
-          ]
-            .filter(Boolean)
-            .join('');
-          const etiquetasEmp = linhasEmpresa
-            .map(le => {
-              const ehAtual = String(le.numero).toUpperCase() === String(linha.numero).toUpperCase();
-              const corE = le.cor || '#12355B';
-              const estilo = `--cor-linha:${esc(corE)};--cor-texto-linha:${corTextoSobre(corE)}`;
-              if (ehAtual) {
-                return `<span class="etiqueta-linha etiqueta-linha--atual" style="${estilo}" aria-current="page" title="Linha que você está vendo">${esc(le.numero)}</span>`;
-              }
-              return `<a href="#/linha/${encodeURIComponent(le.numero)}" class="etiqueta-linha" style="${estilo}" title="${esc(`${le.numero} — ${le.nome}`)}">${esc(le.numero)}</a>`;
-            })
-            .join('');
-          return `
-        <section class="bloco" aria-labelledby="titulo-empresa-linha">
-          <div class="cartao cartao-empresa">
-            <div class="cartao-empresa__topo">
-              <span class="cartao-empresa__icone" style="--cor-emp:${esc(empresaObj.cor || '#12355B')}" aria-hidden="true">
-                <i class="bi bi-building"></i>
-              </span>
-              <div class="cartao-empresa__cabeca">
-                <h3 class="cartao-empresa__nome" id="titulo-empresa-linha">
-                  <a href="#/empresa/${encodeURIComponent(empresaChave)}">${esc(empresaObj.nome)}</a>
-                  ${empresaObj.sigla ? `<span class="selo">${esc(empresaObj.sigla)}</span>` : ''}
-                </h3>
-                <span class="cartao-empresa__sub">
-                  Opera ${linhasEmpresa.length} ${linhasEmpresa.length === 1 ? 'linha' : 'linhas'} na nova rede${loteEmp ? ` • ${esc(loteEmp)}` : ''}
-                </span>
-              </div>
-            </div>
-            ${empresaObj.observacao ? `<p class="cartao-empresa__obs">${esc(empresaObj.observacao)}</p>` : ''}
-            ${contatos ? `<div class="cartao-empresa__contatos">${contatos}</div>` : ''}
-            ${
-              etiquetasEmp
-                ? `<div class="cartao-empresa__linhas" aria-label="Linhas operadas por ${esc(empresaObj.nome)}">${etiquetasEmp}</div>`
-                : ''
-            }
-            <div class="acoes-cartao">
-              <a href="#/empresa/${encodeURIComponent(empresaChave)}" class="btn-secundario">
-                <i class="bi bi-map" aria-hidden="true"></i> Ver todas as linhas no mapa
-              </a>
-            </div>
-          </div>
-        </section>`;
-        })()
-      : '';
 
     // Funcionamento: dias úteis, sábado e domingo (une dias úteis e sábado quando os números são iguais)
     const linhasFunc = [];
@@ -2718,6 +2688,7 @@
         ${blocoAvisosLinha(linha)}
 
         <div class="ficha">
+          ${fichaEmpresaHtml(empresaObj, empresaChave)}
           ${fichaTarifaHtml(linha)}
           <div class="ficha__item"><span class="ficha__rotulo">Tipo</span><span class="ficha__valor">${esc(categoriaComLetra(linha))}</span></div>
           <div class="ficha__item"><span class="ficha__rotulo">Região</span><span class="ficha__valor">${esc(regiaoDaLinha(linha))}</span></div>
@@ -2725,14 +2696,7 @@
           <div class="ficha__item"><span class="ficha__rotulo">Extensão</span><span class="ficha__valor">${
             kmTotal > 0 ? `${kmTotalFormatado} km <small>(ida e volta)</small>` : '—'
           }</span></div>
-          <div class="ficha__item"><span class="ficha__rotulo">Empresa</span><span class="ficha__valor">${
-            empresaLinha
-              ? `<a href="#/empresa/${encodeURIComponent(empresaChave)}" class="ficha__link">${esc(empresaLinha)}</a>`
-              : 'Ainda não definida'
-          }</span></div>
         </div>
-
-        ${blocoEmpresaHtml}
 
         <section class="bloco" aria-labelledby="titulo-funcionamento">
           <h3 class="bloco__titulo" id="titulo-funcionamento">Funcionamento</h3>
@@ -2837,6 +2801,49 @@
     });
   }
 
+  /** Texto livre do painel em parágrafos (linha em branco separa parágrafos) */
+  function paragrafosHtml(texto) {
+    const esc = window.BuzuUtils.escaparHtml;
+    return String(texto || '')
+      .split(/\n\s*\n/)
+      .map(p => p.replace(/\s*\n\s*/g, ' ').trim())
+      .filter(Boolean)
+      .map(p => `<p>${esc(p)}</p>`)
+      .join('');
+  }
+
+  /** "Quem forma o consórcio": uma ficha por empresa (razão social, participação, CNPJ, sede, onde atua) */
+  function blocoComposicaoEmpresa(empresa) {
+    const lista = Array.isArray(empresa.composicao) ? empresa.composicao.filter(c => c && c.nome) : [];
+    if (!lista.length) return '';
+    const esc = window.BuzuUtils.escaparHtml;
+    const itens = lista
+      .map(c => {
+        const dado = (icone, rotulo, valor) =>
+          valor ? `<div><dt><i class="bi ${icone}" aria-hidden="true"></i> ${rotulo}</dt><dd>${esc(valor)}</dd></div>` : '';
+        return `
+          <li class="cartao membro-consorcio">
+            <div class="membro-consorcio__topo">
+              <strong class="membro-consorcio__nome">${esc(c.nome)}</strong>
+              ${c.participacao ? `<span class="membro-consorcio__part" title="Participação no consórcio">${esc(c.participacao)}</span>` : ''}
+            </div>
+            <dl class="membro-consorcio__dados">
+              ${dado('bi-geo-alt', 'Onde atua', c.atuacao)}
+              ${dado('bi-file-earmark-text', 'CNPJ', c.cnpj)}
+              ${dado('bi-building', 'Sede', c.sede)}
+            </dl>
+          </li>`;
+      })
+      .join('');
+    return `
+        <section class="bloco" aria-labelledby="titulo-composicao-empresa">
+          <h3 class="bloco__titulo" id="titulo-composicao-empresa">${
+            lista.length > 1 ? 'Empresas que formam o consórcio' : 'Dados da empresa'
+          }</h3>
+          <ul class="lista-cartoes">${itens}</ul>
+        </section>`;
+  }
+
   /**
    * Visão dedicada de uma Empresa Operadora (#/empresa/<id-ou-nome>)
    */
@@ -2918,21 +2925,29 @@
                 ${empresa.sigla ? `<span class="selo">${esc(empresa.sigla)}</span>` : ''}
               </h2>
               <span class="cartao-empresa__sub">
-                ${linhasEmp.length} ${linhasEmp.length === 1 ? 'linha operada' : 'linhas operadas'}${loteEmp ? ` • ${esc(loteEmp)}` : ''}
+                ${linhasEmp.length} ${linhasEmp.length === 1 ? 'linha prevista' : 'linhas previstas'} na nova rede${loteEmp ? ` • ${esc(loteEmp)}` : ''}
               </span>
             </div>
           </div>
-          ${empresa.observacao ? `<p class="cartao-empresa__obs">${esc(empresa.observacao)}</p>` : ''}
+          ${
+            empresa.descricao || empresa.observacao
+              ? `<div class="cartao-empresa__obs">${paragrafosHtml(empresa.descricao || empresa.observacao)}</div>`
+              : ''
+          }
           ${contatos ? `<div class="cartao-empresa__contatos">${contatos}</div>` : ''}
         </div>
 
+        ${blocoComposicaoEmpresa(empresa)}
+
         <section class="bloco" aria-labelledby="titulo-linhas-da-empresa">
           <div class="bloco__topo">
-            <h3 class="bloco__titulo" id="titulo-linhas-da-empresa">Linhas operadas por ${esc(empresa.nome)}</h3>
+            <h3 class="bloco__titulo" id="titulo-linhas-da-empresa">Linhas previstas para ${esc(empresa.nome)}</h3>
             <span class="contador">${linhasEmp.length} ${linhasEmp.length === 1 ? 'linha' : 'linhas'}</span>
           </div>
           <ul class="lista-cartoes">${cartoesLinhas}</ul>
         </section>
+
+        ${empresa.fonte ? `<p class="nota-fonte">Fonte: ${esc(empresa.fonte)}</p>` : ''}
       </div>
     `;
 
@@ -2942,7 +2957,7 @@
       registrarEvento('compartilhar');
       if (navigator.share && window.matchMedia?.('(pointer: coarse)').matches) {
         try {
-          await navigator.share({ title: `${empresa.nome} — BuzuRota`, text: `Linhas operadas por ${empresa.nome} em Natal`, url });
+          await navigator.share({ title: `${empresa.nome} — BuzuRota`, text: `Linhas previstas para ${empresa.nome} na nova rede de ônibus de Natal`, url });
           return;
         } catch (_e) {}
       }

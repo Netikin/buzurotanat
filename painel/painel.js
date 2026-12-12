@@ -535,8 +535,21 @@
               <input id="emp-site" maxlength="200" value="${esc(v.site)}" placeholder="https://...">
             </div>
             <div class="inteira">
-              <label for="emp-obs">Observação (opcional)</label>
-              <textarea id="emp-obs" maxlength="300" placeholder="Informações úteis exibidas no site sobre a empresa">${esc(v.observacao)}</textarea>
+              <label for="emp-obs">Resumo curto (opcional)</label>
+              <textarea id="emp-obs" maxlength="300" placeholder="Uma ou duas frases. Aparece no site quando não há o texto completo abaixo">${esc(v.observacao)}</textarea>
+            </div>
+            <div class="inteira">
+              <label for="emp-desc">Sobre a empresa — texto completo da página (opcional)</label>
+              <textarea id="emp-desc" maxlength="2000" rows="6" placeholder="Explique em linguagem simples quem é a empresa e a situação dela na licitação. Deixe uma linha em branco para começar outro parágrafo.">${esc(v.descricao || '')}</textarea>
+            </div>
+            <div class="inteira">
+              <label>Empresas que formam o consórcio (opcional)</label>
+              <div id="emp-composicao" class="emp-composicao"></div>
+              <button type="button" class="btn btn--peq" id="emp-add-membro"><i class="bi bi-plus-circle" aria-hidden="true"></i> Adicionar empresa</button>
+            </div>
+            <div class="inteira">
+              <label for="emp-fonte">Fonte das informações (opcional)</label>
+              <input id="emp-fonte" maxlength="300" value="${esc(v.fonte || '')}" placeholder="Ex.: Relatório de habilitação publicado no Diário Oficial do Município">
             </div>
 
             <div class="inteira">
@@ -615,6 +628,34 @@
     corHex.addEventListener('input', () => {
       if (/^#[0-9a-f]{6}$/i.test(corHex.value)) corPicker.value = corHex.value;
     });
+
+    // Empresas que formam o consórcio: uma linha de campos por empresa
+    const membroHtml = (m = {}) => `<fieldset class="emp-membro">
+        <div class="emp-membro__linha">
+          <input data-m="nome" maxlength="120" value="${esc(m.nome || '')}" placeholder="Razão social" aria-label="Razão social">
+          <input data-m="participacao" maxlength="20" value="${esc(m.participacao || '')}" placeholder="Participação (ex.: 89%)" aria-label="Participação no consórcio">
+          <button type="button" class="btn btn--peq btn--perigo" data-tirar-membro title="Tirar esta empresa"><i class="bi bi-trash" aria-hidden="true"></i></button>
+        </div>
+        <div class="emp-membro__linha">
+          <input data-m="cnpj" maxlength="24" value="${esc(m.cnpj || '')}" placeholder="CNPJ" aria-label="CNPJ">
+          <input data-m="atuacao" maxlength="160" value="${esc(m.atuacao || '')}" placeholder="Onde atua (ex.: ônibus urbanos em João Pessoa/PB)" aria-label="Onde atua">
+        </div>
+        <input data-m="sede" maxlength="240" value="${esc(m.sede || '')}" placeholder="Endereço da sede" aria-label="Endereço da sede">
+      </fieldset>`;
+    const caixaMembros = $('#emp-composicao');
+    const ligarMembros = () =>
+      caixaMembros.querySelectorAll('[data-tirar-membro]').forEach(b => (b.onclick = () => b.closest('.emp-membro').remove()));
+    caixaMembros.innerHTML = (Array.isArray(v.composicao) ? v.composicao : []).map(membroHtml).join('');
+    ligarMembros();
+    $('#emp-add-membro').addEventListener('click', () => {
+      caixaMembros.insertAdjacentHTML('beforeend', membroHtml());
+      ligarMembros();
+      caixaMembros.lastElementChild?.querySelector('input')?.focus();
+    });
+    const lerMembros = () =>
+      [...caixaMembros.querySelectorAll('.emp-membro')]
+        .map(fs => Object.fromEntries([...fs.querySelectorAll('[data-m]')].map(i => [i.dataset.m, i.value.trim()])))
+        .filter(m => m.nome);
 
     const atualizarContador = () => {
       const n = selecionadas.size;
@@ -701,6 +742,9 @@
             telefone: $('#emp-tel').value.trim(),
             site: $('#emp-site').value.trim(),
             observacao: $('#emp-obs').value.trim(),
+            descricao: $('#emp-desc').value.trim(),
+            composicao: lerMembros(),
+            fonte: $('#emp-fonte').value.trim(),
             linhas: [...selecionadas]
           }
         });

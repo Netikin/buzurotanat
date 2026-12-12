@@ -1,0 +1,69 @@
+{
+  "id": "2026-12-12-pagina-do-consorcio-e-avisos-sem-ano",
+  "descricao": "Página do Consórcio Unitrans (texto e empresas do consórcio) e avisos de rota sem \"2026\"",
+  "criado_em": "2026-12-12T04:20:28.090Z",
+  "base": "banco em 2026-12-12 (site no ar)",
+  "arquivos": {
+    "linhas.json": {
+      "upsert": [],
+      "remover": [],
+      "mesclar": [
+        {
+          "chave": "B9",
+          "campos": {
+            "aviso_rota": "O edital da nova rede mudou o destino desta linha para Igapó (antes: Santa Catarina)."
+          }
+        },
+        {
+          "chave": "B18",
+          "campos": {
+            "aviso_rota": "O edital da nova rede estendeu esta linha até Guarapes."
+          }
+        },
+        {
+          "chave": "E7",
+          "campos": {
+            "aviso_rota": "O edital da nova rede mudou o destino desta linha para a Ribeira (antes: Praia do Meio)."
+          }
+        },
+        {
+          "chave": "C5",
+          "campos": {
+            "aviso_rota": "O edital da nova rede estendeu esta linha até Guarapes."
+          }
+        },
+        {
+          "chave": "C9",
+          "campos": {
+            "aviso_rota": "O edital da nova rede mudou o eixo desta linha para a Av. Nevaldo Rocha (antes: Av. Bernardo Vieira)."
+          }
+        }
+      ]
+    }
+  },
+  "empresas": [
+    {
+      "id": "emp-40809b29ba",
+      "campos": {
+        "descricao": "O Consórcio Unitrans foi o único participante aprovado (habilitado) para disputar o Lote 2 da licitação dos ônibus de Natal, que reúne as linhas das zonas Sul, Leste e Oeste. Ele é formado por duas empresas: a Unitrans Transporte e Turismo, que opera ônibus urbanos em João Pessoa (PB), e a Transportes Cidade do Natal, que já atua no transporte coletivo de Natal.\n\nComo foi o único aprovado no lote, não há disputa de preço: a comissão da licitação negocia diretamente com o consórcio quanto ele vai receber para operar as linhas. O consórcio só assume as linhas depois que a licitação terminar e o contrato for assinado, o que está previsto para 2027. Até lá, os ônibus seguem com as empresas atuais.",
+        "composicao": [
+          {
+            "nome": "Unitrans Transporte e Turismo Ltda.",
+            "participacao": "89%",
+            "cnpj": "09.250.085/0001-30",
+            "sede": "Av. Diógenes Chianca, BR-230, Km 23, Bloco A, Água Fria, João Pessoa/PB, CEP 58.083-000",
+            "atuacao": "Ônibus urbanos em João Pessoa (PB)"
+          },
+          {
+            "nome": "Transportes Cidade do Natal Ltda.",
+            "participacao": "11%",
+            "cnpj": "09.326.382/0001-12",
+            "sede": "Av. Engenheiro João Hélio Alves Rocha, 2840, Planalto, Natal/RN, CEP 59.073-070",
+            "atuacao": "Transporte coletivo em Natal (RN)"
+          }
+        ],
+        "fonte": "relatório de habilitação da licitação, publicado no Diário Oficial do Município em 8 de dezembro, e reportagens da imprensa local."
+      }
+    }
+  ]
+}

@@ -781,10 +781,28 @@ function criarPainel(opcoes) {
       site = '';
     }
     const observacao = textoLimpo(corpo.observacao, 300);
+    // Texto completo e empresas que formam o consórcio (página da empresa no site)
+    const descricao = String(corpo.descricao || '')
+      .replace(/\r\n?/g, '\n')
+      .replace(/[<>]/g, '')
+      .replace(/\n{3,}/g, '\n\n')
+      .trim()
+      .slice(0, 2000);
+    const composicao = (Array.isArray(corpo.composicao) ? corpo.composicao : [])
+      .slice(0, 8)
+      .map(c => ({
+        nome: textoLimpo(c?.nome, 120),
+        participacao: textoLimpo(c?.participacao, 20),
+        cnpj: textoLimpo(c?.cnpj, 24),
+        sede: textoLimpo(c?.sede, 240),
+        atuacao: textoLimpo(c?.atuacao, 160)
+      }))
+      .filter(c => c.nome);
+    const fonte = textoLimpo(corpo.fonte, 300);
     const linhas = Array.isArray(corpo.linhas)
       ? [...new Set(corpo.linhas.map(x => textoLimpo(x, 20).toUpperCase()).filter(Boolean))]
       : [];
-    return { nome, sigla, lote, cor, telefone, site, observacao, linhas };
+    return { nome, sigla, lote, cor, telefone, site, observacao, descricao, composicao, fonte, linhas };
   }
 
   function resumoEmpresasELinhas() {

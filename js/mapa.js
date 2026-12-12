@@ -823,7 +823,7 @@ window.BuzuMapa = (function () {
             `${window.BuzuUtils.escaparHtml(props.dia_rotulo || 'Dias úteis e sábados')} • Lote ${window.BuzuUtils.escaparHtml(
               props.lote || '1'
             )}` +
-            (tracadoDesatualizado ? '<br><em>Traçado em atualização (edital 2026)</em>' : '') +
+            (tracadoDesatualizado ? '<br><em>Traçado em atualização (edital da nova rede)</em>' : '') +
             '<br><small>Clique para ver o itinerário</small>',
           { sticky: true, className: 'tooltip-linha' }
         );

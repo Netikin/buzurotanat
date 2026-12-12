@@ -100,6 +100,8 @@ function criarBanco() {
         atualizado_em TIMESTAMPTZ NOT NULL DEFAULT NOW()
       );
     `);
+    // Texto completo, composição do consórcio e fonte (página da empresa no site)
+    await pool.query(`ALTER TABLE buzu_empresas ADD COLUMN IF NOT EXISTS detalhes JSONB NOT NULL DEFAULT '{}'::jsonb`);
 
     // Migrações de dados do GitHub já aplicadas sobre o conteúdo do banco (ver admin/migracoes-dados.js)
     await pool.query(`
@@ -147,11 +149,20 @@ function criarBanco() {
     return true;
   }
 
+  /** Campos da página da empresa guardados na coluna "detalhes" */
+  function detalhesDaEmpresa(emp) {
+    const d = {};
+    if (emp?.descricao) d.descricao = String(emp.descricao);
+    if (Array.isArray(emp?.composicao) && emp.composicao.length) d.composicao = emp.composicao;
+    if (emp?.fonte) d.fonte = String(emp.fonte);
+    return d;
+  }
+
   async function salvarEmpresa(registro, linhas = []) {
     if (!estaAtivo() || !registro?.id) return false;
     await pool.query(
-      `INSERT INTO buzu_empresas (id, nome, sigla, lote, cor, telefone, site, observacao, linhas, criado_por, criado_em, atualizado_por, atualizado_em)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9::jsonb, $10, COALESCE($11::timestamptz, NOW()), $12, COALESCE($13::timestamptz, NOW()))
+      `INSERT INTO buzu_empresas (id, nome, sigla, lote, cor, telefone, site, observacao, linhas, criado_por, criado_em, atualizado_por, atualizado_em, detalhes)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9::jsonb, $10, COALESCE($11::timestamptz, NOW()), $12, COALESCE($13::timestamptz, NOW()), $14::jsonb)
        ON CONFLICT (id) DO UPDATE
          SET nome = EXCLUDED.nome,
              sigla = EXCLUDED.sigla,
@@ -162,7 +173,8 @@ function criarBanco() {
              observacao = EXCLUDED.observacao,
              linhas = EXCLUDED.linhas,
              atualizado_por = EXCLUDED.atualizado_por,
-             atualizado_em = EXCLUDED.atualizado_em`,
+             atualizado_em = EXCLUDED.atualizado_em,
+             detalhes = EXCLUDED.detalhes`,
       [
         String(registro.id),
         String(registro.nome || ''),
@@ -176,7 +188,8 @@ function criarBanco() {
         String(registro.criadoPor || ''),
         registro.criadoEm || null,
         String(registro.atualizadoPor || ''),
-        registro.atualizadoEm || null
+        registro.atualizadoEm || null,
+        JSON.stringify(detalhesDaEmpresa(registro))
       ]
     );
     return true;
@@ -274,6 +287,15 @@ function criarBanco() {
             await salvarDocumento(chave, novoTexto, `migracao:${id}`);
             mapaDocs.set(chave, novoTexto);
           }
+        }
+        // Textos da página da empresa (tabela buzu_empresas): { id, campos: { descricao, composicao, fonte } }
+        for (const emp of Array.isArray(mig.empresas) ? mig.empresas : []) {
+          const campos = detalhesDaEmpresa(emp?.campos || {});
+          if (!emp?.id || !Object.keys(campos).length) continue;
+          await pool.query('UPDATE buzu_empresas SET detalhes = detalhes || $2::jsonb WHERE id = $1', [
+            String(emp.id),
+            JSON.stringify(campos)
+          ]);
         }
         await pool.query('INSERT INTO buzu_migracoes (id, descricao) VALUES ($1, $2) ON CONFLICT (id) DO NOTHING', [
           id,
@@ -375,13 +397,15 @@ function criarBanco() {
 
       // 2. Restaura ou semeia empresas (tabela relacional buzu_empresas)
       const empRes = await pool.query(
-        'SELECT id, nome, sigla, lote, cor, telefone, site, observacao, linhas, criado_por, criado_em, atualizado_por, atualizado_em FROM buzu_empresas ORDER BY nome ASC'
+        'SELECT id, nome, sigla, lote, cor, telefone, site, observacao, linhas, criado_por, criado_em, atualizado_por, atualizado_em, detalhes FROM buzu_empresas ORDER BY nome ASC'
       );
       const arqLinhas = path.join(DADOS_DIR, 'linhas.json');
       if (fs.existsSync(arqLinhas)) {
         const indice = JSON.parse(fs.readFileSync(arqLinhas, 'utf8'));
         if (empRes.rows.length > 0) {
-          const empresasBanco = empRes.rows.map(row => ({
+          const empresasBanco = empRes.rows.map(row => {
+            const det = row.detalhes && typeof row.detalhes === 'object' ? detalhesDaEmpresa(row.detalhes) : {};
+            return {
             id: row.id,
             nome: row.nome,
             sigla: row.sigla || '',
@@ -393,8 +417,10 @@ function criarBanco() {
             criadoPor: row.criado_por || '',
             criadoEm: row.criado_em ? new Date(row.criado_em).toISOString() : '',
             atualizadoPor: row.atualizado_por || '',
-            atualizadoEm: row.atualizado_em ? new Date(row.atualizado_em).toISOString() : ''
-          }));
+            atualizadoEm: row.atualizado_em ? new Date(row.atualizado_em).toISOString() : '',
+            ...det
+            };
+          });
           const mapaLinhaParaEmp = new Map();
           for (const row of empRes.rows) {
             const lista = Array.isArray(row.linhas) ? row.linhas : [];

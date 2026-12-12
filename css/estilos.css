@@ -1325,3 +1325,61 @@ body.pagina { background: var(--fundo); }
 .selo-aviso-linha { display: inline-flex; align-items: center; gap: 3px; padding: 1px 7px; border-radius: 999px; background: var(--alerta-fundo); color: var(--alerta-tinta); font-size: 11px; font-weight: 900; }
 .reportar-linha { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 10px 12px; border: 1px dashed var(--linha); border-radius: 14px; font-size: 13px; }
 .reportar-linha .btn-secundario { flex: none; }
+
+/* Ficha da linha: empresa operadora em destaque */
+.ficha-empresa { flex-direction: row; align-items: center; gap: 10px; text-decoration: none; color: inherit; border: 2px solid transparent; transition: border-color .15s; }
+a.ficha-empresa:hover, a.ficha-empresa:focus-visible { border-color: var(--cor-emp, var(--link)); }
+.ficha-empresa__icone { flex: none; width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; background: var(--cor-emp, #12355B); color: #fff; font-size: 18px; }
+.ficha-empresa--vazia .ficha-empresa__icone { background: var(--sub); opacity: .55; }
+.ficha-empresa__texto { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.ficha-empresa .ficha__valor { font-size: 17px; }
+.ficha-empresa__mais { flex: none; font-size: 12.5px; font-weight: 800; color: var(--link); display: inline-flex; align-items: center; gap: 2px; }
+
+/* Ficha da linha: tarifa em duas linhas (semana × domingo) */
+.tarifa-dias { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.tarifa-dias li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 10px; border-radius: 10px; background: var(--cartao); font-size: 13.5px; font-weight: 700; }
+.tarifa-dias li strong { font-size: 17px; font-weight: 900; white-space: nowrap; }
+.tarifa-dias__gratis strong { color: var(--ok-tinta); }
+.tarifa-dias li.eh-hoje { outline: 2px solid var(--sol); outline-offset: -2px; }
+.tarifa-dias__hoje { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px; background: var(--sol); color: #1d1400; font-size: 10.5px; font-weight: 900; vertical-align: 1px; text-transform: uppercase; letter-spacing: .03em; }
+
+/* Página da empresa: texto em parágrafos e empresas que formam o consórcio */
+.cartao-empresa__obs p { margin: 0 0 8px; }
+.cartao-empresa__obs p:last-child { margin-bottom: 0; }
+.membro-consorcio { display: flex; flex-direction: column; gap: 8px; }
+.membro-consorcio__topo { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.membro-consorcio__nome { font-size: 15px; font-weight: 900; line-height: 1.3; }
+.membro-consorcio__part { flex: none; padding: 2px 10px; border-radius: 999px; background: var(--suave); font-size: 13px; font-weight: 900; }
+.membro-consorcio__dados { margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.membro-consorcio__dados dt { font-size: 11.5px; font-weight: 800; color: var(--sub); }
+.membro-consorcio__dados dd { margin: 1px 0 0; font-size: 13.5px; line-height: 1.4; }
+
+/* Sobre a nova rede: resumo, andamento da licitação, lotes e perguntas */
+.resumo-rapido { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.resumo-rapido li { display: flex; gap: 12px; align-items: flex-start; background: var(--suave); border-radius: 16px; padding: 10px 14px; line-height: 1.45; }
+.resumo-rapido .bi { flex: none; font-size: 20px; margin-top: 1px; color: var(--link); }
+.andamento { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; counter-reset: etapa; }
+.andamento__item { position: relative; padding: 0 0 16px 44px; display: flex; flex-direction: column; gap: 3px; counter-increment: etapa; line-height: 1.45; }
+.andamento__item::before { content: counter(etapa); position: absolute; left: 0; top: -2px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 900; font-size: 14px; background: var(--cartao); border: 3px solid var(--linha); color: var(--tinta); box-sizing: border-box; }
+.andamento__item::after { content: ''; position: absolute; left: 13.5px; top: 30px; bottom: 0; width: 3px; background: var(--linha); }
+.andamento__item:last-child { padding-bottom: 0; }
+.andamento__item:last-child::after { display: none; }
+.andamento__item--feito::before { content: '✓'; background: #0E9F6E; border-color: #0E9F6E; color: #fff; }
+.andamento__item--feito::after { background: #0E9F6E; }
+.andamento__item--agora::before { background: var(--sol); border-color: var(--sol); color: #1d1400; }
+.andamento__item--agora { background: var(--suave); border-radius: 16px; padding: 10px 12px 12px 56px; margin: 0 0 12px -12px; }
+.andamento__item--agora::before { left: 12px; top: 8px; }
+.andamento__item--agora::after { left: 25.5px; top: 38px; bottom: -12px; }
+.selo-agora { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: var(--sol); color: #1d1400; font-size: 11px; font-weight: 900; vertical-align: 2px; text-transform: uppercase; letter-spacing: .03em; }
+.lotes { display: grid; gap: 10px; }
+@media (min-width: 640px) { .lotes { grid-template-columns: 1fr 1fr; } }
+.lote { background: var(--suave); border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; line-height: 1.45; }
+.lote h3 { margin: 0; display: flex; align-items: center; gap: 8px; }
+.lote__num { padding: 2px 10px; border-radius: 999px; background: #1E5FAF; color: #fff; font-size: 12.5px; }
+.lote__dados { font-weight: 800; color: var(--sub); font-size: 13.5px; }
+.lote__como { border-top: 2px dashed var(--linha); padding-top: 8px; }
+.perguntas { display: flex; flex-direction: column; gap: 8px; }
+.perguntas details { background: var(--suave); border-radius: 16px; padding: 0 14px; }
+.perguntas summary { cursor: pointer; padding: 12px 0; font-weight: 900; list-style-position: outside; }
+.perguntas details[open] summary { padding-bottom: 6px; }
+.perguntas details p { margin: 0 0 12px; line-height: 1.5; }

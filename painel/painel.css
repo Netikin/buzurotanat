@@ -598,3 +598,10 @@ tr.linha-hoje td { background: var(--destaque-suave); }
 .atend-dados { margin-bottom: 10px; }
 .atend-mensagem { padding: 12px 14px; border-radius: 10px; background: var(--superficie-2, rgba(127,127,127,.08)); border: 1px solid var(--borda); white-space: normal; line-height: 1.5; }
 .menu-contador { margin-left: auto; min-width: 20px; padding: 0 6px; border-radius: 999px; background: var(--perigo); color: #fff; font-size: 0.72rem; font-weight: 800; text-align: center; }
+
+/* Empresas: composição do consórcio */
+.emp-composicao { display: flex; flex-direction: column; gap: 10px; margin-bottom: 8px; }
+.emp-membro { border: 1px solid var(--borda, #d5dde8); border-radius: 12px; padding: 10px; margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.emp-membro__linha { display: flex; gap: 6px; }
+.emp-membro__linha input { flex: 1; min-width: 0; }
+.emp-membro__linha input[data-m="participacao"], .emp-membro__linha input[data-m="cnpj"] { flex: 0 0 34%; }
