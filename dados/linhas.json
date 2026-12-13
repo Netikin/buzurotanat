@@ -1,6 +1,6 @@
 {
   "versao": "2026.11001-natal",
-  "atualizado_em": "2026-12-11T17:29:30.605Z",
+  "atualizado_em": "2026-12-12T08:51:18.223Z",
   "aviso_sentido_padrao": "A ida e a volta utilizam o mesmo traçado no mapa. A ordem das paradas por sentido deve ser confirmada no edital.",
   "lotes": [
     {
@@ -1250,7 +1250,7 @@
           "dom": 24
         }
       },
-      "empresa_id": "emp-40809b29ba"
+      "empresa_id": "emp-aa5966150c"
     },
     {
       "id": "B16",
@@ -1452,7 +1452,7 @@
           "dom": 24
         }
       },
-      "empresa_id": "emp-40809b29ba"
+      "empresa_id": "emp-aa5966150c"
     },
     {
       "id": "B17",
@@ -1606,7 +1606,7 @@
           "dom": 24
         }
       },
-      "empresa_id": "emp-40809b29ba"
+      "empresa_id": "emp-aa5966150c"
     },
     {
       "id": "B18",
@@ -1717,7 +1717,7 @@
         "atualizado_por": "felipinho",
         "atualizado_em": "2026-11-29T22:57:17.889Z"
       },
-      "empresa_id": "emp-40809b29ba"
+      "empresa_id": "emp-aa5966150c"
     },
     {
       "id": "B19",
@@ -1864,7 +1864,7 @@
           "dom": 24
         }
       },
-      "empresa_id": "emp-40809b29ba"
+      "empresa_id": "emp-aa5966150c"
     },
     {
       "id": "B21A",
@@ -1974,7 +1974,7 @@
         }
       },
       "tarifa_zero": "sempre",
-      "empresa_id": "emp-40809b29ba"
+      "empresa_id": "emp-aa5966150c"
     },
     {
       "id": "B21B",
@@ -2071,7 +2071,7 @@
         }
       },
       "tarifa_zero": "sempre",
-      "empresa_id": "emp-40809b29ba"
+      "empresa_id": "emp-aa5966150c"
     },
     {
       "id": "B21C",
@@ -2167,7 +2167,7 @@
         }
       },
       "tarifa_zero": "sempre",
-      "empresa_id": "emp-40809b29ba"
+      "empresa_id": "emp-aa5966150c"
     },
     {
       "id": "E3",
@@ -3093,7 +3093,7 @@
           "dia_rotulo": "Dias úteis e sábados",
           "nome": "Terminal Soledade/Ponta Negra, via Ponte de Igapó",
           "extensao_km": 40.8,
-          "cor": "#4A8CD3",
+          "cor": "#E2D171",
           "sentido": "ambos",
           "paradas_atendidas": [
             "VIRT-0001",
@@ -3290,7 +3290,7 @@
           "dom": 52
         }
       },
-      "empresa_id": "emp-40809b29ba"
+      "empresa_id": "emp-aa5966150c"
     },
     {
       "id": "E7",
@@ -3808,7 +3808,7 @@
           "dom": 22.7
         }
       },
-      "empresa_id": "emp-40809b29ba"
+      "empresa_id": "emp-aa5966150c"
     },
     {
       "id": "E14B",
@@ -4036,7 +4036,7 @@
           "dom": 22.7
         }
       },
-      "empresa_id": "emp-40809b29ba"
+      "empresa_id": "emp-aa5966150c"
     },
     {
       "id": "E15",
@@ -4269,7 +4269,7 @@
           "dom": 35
         }
       },
-      "empresa_id": "emp-40809b29ba"
+      "empresa_id": "emp-aa5966150c"
     },
     {
       "id": "R1",
@@ -5827,7 +5827,7 @@
           "dom": 19
         }
       },
-      "empresa_id": "emp-40809b29ba"
+      "empresa_id": "emp-aa5966150c"
     },
     {
       "id": "R13A",
@@ -5998,7 +5998,7 @@
           "dom": 18
         }
       },
-      "empresa_id": "emp-40809b29ba"
+      "empresa_id": "emp-aa5966150c"
     },
     {
       "id": "R13B",
@@ -6159,7 +6159,7 @@
           "dom": 18
         }
       },
-      "empresa_id": "emp-40809b29ba"
+      "empresa_id": "emp-aa5966150c"
     },
     {
       "id": "R14",
@@ -6358,7 +6358,7 @@
           "dom": 19
         }
       },
-      "empresa_id": "emp-40809b29ba"
+      "empresa_id": "emp-aa5966150c"
     },
     {
       "id": "R15",
@@ -6558,7 +6558,7 @@
           "dom": 23
         }
       },
-      "empresa_id": "emp-40809b29ba"
+      "empresa_id": "emp-aa5966150c"
     },
     {
       "id": "R17",
@@ -6766,7 +6766,7 @@
           "dom": 19
         }
       },
-      "empresa_id": "emp-40809b29ba"
+      "empresa_id": "emp-aa5966150c"
     },
     {
       "id": "R18",
@@ -6941,7 +6941,7 @@
           "dom": 19
         }
       },
-      "empresa_id": "emp-40809b29ba"
+      "empresa_id": "emp-aa5966150c"
     },
     {
       "id": "R19A",
@@ -7169,7 +7169,7 @@
           "dom": 18
         }
       },
-      "empresa_id": "emp-40809b29ba"
+      "empresa_id": "emp-aa5966150c"
     },
     {
       "id": "R19B",
@@ -7383,7 +7383,7 @@
           "dom": 18
         }
       },
-      "empresa_id": "emp-40809b29ba"
+      "empresa_id": "emp-aa5966150c"
     },
     {
       "id": "D2",
@@ -7573,7 +7573,7 @@
           "dom": 18
         }
       },
-      "empresa_id": "emp-40809b29ba"
+      "empresa_id": "emp-aa5966150c"
     },
     {
       "id": "D3",
@@ -7743,7 +7743,7 @@
           "dom": 18
         }
       },
-      "empresa_id": "emp-40809b29ba"
+      "empresa_id": "emp-aa5966150c"
     },
     {
       "id": "D4",
@@ -7923,7 +7923,7 @@
           "dom": 25
         }
       },
-      "empresa_id": "emp-40809b29ba"
+      "empresa_id": "emp-aa5966150c"
     },
     {
       "id": "D5",
@@ -8134,7 +8134,7 @@
           "dom": 25
         }
       },
-      "empresa_id": "emp-40809b29ba"
+      "empresa_id": "emp-aa5966150c"
     },
     {
       "id": "D6A",
@@ -8804,7 +8804,7 @@
           "dom": 18
         }
       },
-      "empresa_id": "emp-40809b29ba"
+      "empresa_id": "emp-aa5966150c"
     },
     {
       "id": "D8",
@@ -8983,7 +8983,7 @@
           "dom": 25
         }
       },
-      "empresa_id": "emp-40809b29ba"
+      "empresa_id": "emp-aa5966150c"
     },
     {
       "id": "D9",
@@ -9284,7 +9284,7 @@
           "dom": 16
         }
       },
-      "empresa_id": "emp-40809b29ba"
+      "empresa_id": "emp-aa5966150c"
     },
     {
       "id": "C1",
@@ -10419,7 +10419,7 @@
         "atualizado_por": "felipinho",
         "atualizado_em": "2026-11-29T22:59:10.390Z"
       },
-      "empresa_id": "emp-40809b29ba"
+      "empresa_id": "emp-aa5966150c"
     },
     {
       "id": "C4",
@@ -10685,7 +10685,7 @@
         "atualizado_por": "felipinho",
         "atualizado_em": "2026-11-29T22:59:21.439Z"
       },
-      "empresa_id": "emp-40809b29ba"
+      "empresa_id": "emp-aa5966150c"
     },
     {
       "id": "C5",
@@ -11098,7 +11098,7 @@
         "atualizado_por": "felipinho",
         "atualizado_em": "2026-11-29T23:01:13.230Z"
       },
-      "empresa_id": "emp-40809b29ba"
+      "empresa_id": "emp-aa5966150c"
     },
     {
       "id": "C6",
@@ -11314,7 +11314,7 @@
         "atualizado_por": "felipinho",
         "atualizado_em": "2026-11-29T23:01:28.522Z"
       },
-      "empresa_id": "emp-40809b29ba"
+      "empresa_id": "emp-aa5966150c"
     },
     {
       "id": "C7",
@@ -12560,7 +12560,7 @@
         "atualizado_por": "felipinho",
         "atualizado_em": "2026-11-29T23:02:12.373Z"
       },
-      "empresa_id": "emp-40809b29ba"
+      "empresa_id": "emp-aa5966150c"
     },
     {
       "id": "C10",
@@ -12827,7 +12827,7 @@
           "dom": 2.5
         }
       },
-      "empresa_id": "emp-40809b29ba"
+      "empresa_id": "emp-aa5966150c"
     },
     {
       "id": "B23",
@@ -17137,7 +17137,7 @@
         "extensao_oso_km": 32.4,
         "metodo": "Traçado gerado a partir da sequência oficial de ruas da OSO sobre o mapa viário do OpenStreetMap"
       },
-      "empresa_id": "emp-40809b29ba"
+      "empresa_id": "emp-aa5966150c"
     },
     {
       "id": "L-52",
@@ -17959,7 +17959,7 @@
         "extensao_edital_km": 31.6,
         "metodo": "Trilha de GPS publicada pela STTU no Portal de Dados Abertos (2018)"
       },
-      "empresa_id": "emp-40809b29ba"
+      "empresa_id": "emp-aa5966150c"
     },
     {
       "id": "O-59",
@@ -18845,7 +18845,7 @@
         "extensao_oso_km": 35.4,
         "metodo": "Traçado gerado a partir da sequência oficial de ruas da OSO sobre o mapa viário do OpenStreetMap"
       },
-      "empresa_id": "emp-40809b29ba"
+      "empresa_id": "emp-aa5966150c"
     },
     {
       "id": "N-60",
@@ -21798,7 +21798,7 @@
           "dom": 24
         }
       },
-      "empresa_id": "emp-40809b29ba"
+      "empresa_id": "emp-aa5966150c"
     },
     {
       "id": "587",
@@ -21999,7 +21999,7 @@
         "extensao_edital_km": 8.87,
         "metodo": "Trilha de GPS publicada pela STTU no Portal de Dados Abertos (2018)"
       },
-      "empresa_id": "emp-40809b29ba"
+      "empresa_id": "emp-aa5966150c"
     },
     {
       "id": "O-21",
@@ -22855,7 +22855,7 @@
         "extensao_oso_km": 31.5,
         "metodo": "Traçado gerado a partir da sequência oficial de ruas da OSO sobre o mapa viário do OpenStreetMap"
       },
-      "empresa_id": "emp-40809b29ba"
+      "empresa_id": "emp-aa5966150c"
     },
     {
       "id": "O-24",
@@ -22941,7 +22941,7 @@
         "extensao_edital_km": 32.8,
         "metodo": "Trilha de GPS publicada pela STTU no Portal de Dados Abertos (2018)"
       },
-      "empresa_id": "emp-40809b29ba"
+      "empresa_id": "emp-aa5966150c"
     },
     {
       "id": "O-33",
@@ -23842,7 +23842,7 @@
         "extensao_edital_km": 41.2,
         "metodo": "Trilha de GPS publicada pela STTU no Portal de Dados Abertos (2018)"
       },
-      "empresa_id": "emp-40809b29ba"
+      "empresa_id": "emp-aa5966150c"
     },
     {
       "id": "O-33A",
@@ -24666,7 +24666,7 @@
         "extensao_edital_km": 33.7,
         "metodo": "Trilha de GPS publicada pela STTU no Portal de Dados Abertos (2018)"
       },
-      "empresa_id": "emp-40809b29ba"
+      "empresa_id": "emp-aa5966150c"
     },
     {
       "id": "L-37",
@@ -25418,7 +25418,7 @@
         "extensao_edital_km": 41.9,
         "metodo": "Trilha de GPS publicada pela STTU no Portal de Dados Abertos (2018)"
       },
-      "empresa_id": "emp-40809b29ba"
+      "empresa_id": "emp-aa5966150c"
     },
     {
       "id": "O-38",
@@ -26598,7 +26598,7 @@
         "extensao_edital_km": 34,
         "metodo": "Trilha de GPS publicada pela STTU no Portal de Dados Abertos (2018)"
       },
-      "empresa_id": "emp-40809b29ba"
+      "empresa_id": "emp-aa5966150c"
     },
     {
       "id": "L-46",
@@ -27290,7 +27290,7 @@
         "extensao_oso_km": 35.7,
         "metodo": "Traçado gerado a partir da sequência oficial de ruas da OSO sobre o mapa viário do OpenStreetMap"
       },
-      "empresa_id": "emp-40809b29ba"
+      "empresa_id": "emp-aa5966150c"
     },
     {
       "id": "L-51",
@@ -27958,7 +27958,7 @@
         "extensao_edital_km": 33.6,
         "metodo": "Trilha de GPS publicada pela STTU no Portal de Dados Abertos (2018)"
       },
-      "empresa_id": "emp-40809b29ba"
+      "empresa_id": "emp-aa5966150c"
     },
     {
       "id": "L-54",
@@ -28772,7 +28772,7 @@
         "extensao_edital_km": 32,
         "metodo": "Trilha de GPS publicada pela STTU no Portal de Dados Abertos (2018)"
       },
-      "empresa_id": "emp-40809b29ba"
+      "empresa_id": "emp-aa5966150c"
     },
     {
       "id": "O-63",
@@ -30357,23 +30357,19 @@
         "extensao_oso_km": 41.2,
         "metodo": "Traçado gerado a partir da sequência oficial de ruas da OSO sobre o mapa viário do OpenStreetMap"
       },
-      "empresa_id": "emp-40809b29ba"
+      "empresa_id": "emp-aa5966150c"
     }
   ],
   "empresas": [
     {
-      "id": "emp-40809b29ba",
+      "id": "emp-aa5966150c",
       "nome": "Consórcio Unitrans",
-      "sigla": "",
+      "sigla": "UNITRANS",
       "lote": "2",
-      "cor": "#E63D3D",
+      "cor": "#12355B",
       "telefone": "",
       "site": "",
-      "observacao": "CONSÓRCIO UNITRANS, constituído pelas empresas UNITRANS TRANSPORTE E\nTURISMO LTDA e TRANSPORTES CIDADE DO NATAL",
-      "criadoPor": "felipinho",
-      "criadoEm": "2026-12-10T20:46:19.551Z",
-      "atualizadoPor": "felipinho",
-      "atualizadoEm": "2026-12-11T17:29:30.602Z",
+      "observacao": "Consórcio formado pela Unitrans Transporte e Turismo Ltda. e pela Transportes Cidade do Natal Ltda., único habilitado para o Lote 2 (zonas Sul, Leste e Oeste).",
       "descricao": "O Consórcio Unitrans foi o único participante aprovado (habilitado) para disputar o Lote 2 da licitação dos ônibus de Natal, que reúne as linhas das zonas Sul, Leste e Oeste. Ele é formado por duas empresas: a Unitrans Transporte e Turismo, que opera ônibus urbanos em João Pessoa (PB), e a Transportes Cidade do Natal, que já atua no transporte coletivo de Natal.\n\nComo foi o único aprovado no lote, não há disputa de preço: a comissão da licitação negocia diretamente com o consórcio quanto ele vai receber para operar as linhas. O consórcio só assume as linhas depois que a licitação terminar e o contrato for assinado, o que está previsto para 2027. Até lá, os ônibus seguem com as empresas atuais.",
       "composicao": [
         {
@@ -30391,7 +30387,11 @@
           "atuacao": "Transporte coletivo em Natal (RN)"
         }
       ],
-      "fonte": "relatório de habilitação da licitação, publicado no Diário Oficial do Município em 8 de dezembro, e reportagens da imprensa local."
+      "fonte": "relatório de habilitação da licitação, publicado no Diário Oficial do Município em 8 de dezembro, e reportagens da imprensa local.",
+      "criadoPor": "wesly",
+      "criadoEm": "2026-12-12T08:50:47.174Z",
+      "atualizadoPor": "wesly",
+      "atualizadoEm": "2026-12-12T08:51:18.113Z"
     }
   ]
 }

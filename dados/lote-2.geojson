@@ -5371,7 +5371,7 @@
         "dia_semana": "dias_uteis_sabados",
         "dia_rotulo": "Dias úteis e sábados",
         "extensao_km": 40.8,
-        "cor": "#4A8CD3",
+        "cor": "#E2D171",
         "rede": "transicao",
         "situacao_rota": "disponivel",
         "indice_retorno": 64,
