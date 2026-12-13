@@ -288,14 +288,37 @@ function criarBanco() {
             mapaDocs.set(chave, novoTexto);
           }
         }
-        // Textos da página da empresa (tabela buzu_empresas): { id, campos: { descricao, composicao, fonte } }
+        // Empresas (tabela buzu_empresas): { id, nome, campos: { descricao, composicao, fonte, observacao, linhas } }
+        // A empresa é achada pelo id ou, se o id não existir mais (empresa recadastrada), pelo nome.
         for (const emp of Array.isArray(mig.empresas) ? mig.empresas : []) {
-          const campos = detalhesDaEmpresa(emp?.campos || {});
-          if (!emp?.id || !Object.keys(campos).length) continue;
-          await pool.query('UPDATE buzu_empresas SET detalhes = detalhes || $2::jsonb WHERE id = $1', [
-            String(emp.id),
-            JSON.stringify(campos)
-          ]);
+          const c = emp?.campos || {};
+          const detalhes = detalhesDaEmpresa(c);
+          const linhas = Array.isArray(c.linhas) ? c.linhas.map(n => String(n).trim().toUpperCase()).filter(Boolean) : null;
+          const observacao = typeof c.observacao === 'string' ? c.observacao : null;
+          if (!emp?.id && !emp?.nome) continue;
+          await pool.query(
+            `UPDATE buzu_empresas
+                SET detalhes = detalhes || $3::jsonb,
+                    observacao = COALESCE($4, observacao),
+                    linhas = COALESCE($5::jsonb, linhas)
+              WHERE id = $1 OR (NOT EXISTS (SELECT 1 FROM buzu_empresas WHERE id = $1) AND lower(nome) = lower($2))`,
+            [
+              String(emp.id || ''),
+              String(emp.nome || ''),
+              JSON.stringify(detalhes),
+              observacao,
+              linhas ? JSON.stringify(linhas) : null
+            ]
+          );
+          if (linhas) {
+            // Uma linha só tem uma empresa: tira estas linhas de qualquer outra empresa
+            await pool.query(
+              `UPDATE buzu_empresas e
+                  SET linhas = COALESCE((SELECT jsonb_agg(x) FROM jsonb_array_elements(e.linhas) x WHERE NOT (x #>> '{}' = ANY($2::text[]))), '[]'::jsonb)
+                WHERE NOT (e.id = $1 OR (NOT EXISTS (SELECT 1 FROM buzu_empresas WHERE id = $1) AND lower(e.nome) = lower($3)))`,
+              [String(emp.id || ''), linhas, String(emp.nome || '')]
+            );
+          }
         }
         await pool.query('INSERT INTO buzu_migracoes (id, descricao) VALUES ($1, $2) ON CONFLICT (id) DO NOTHING', [
           id,

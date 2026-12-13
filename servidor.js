@@ -54,6 +54,29 @@ function registrarAuditoria(acao, ip, detalhes = '', usuario = '') {
   }
 }
 
+/**
+ * Empresas operadoras são cadastradas na aba Empresas do painel. Um pacote vindo do editor do mapa
+ * (às vezes de um rascunho antigo guardado no navegador) ou de um backup antigo não pode apagá-las:
+ * o cadastro e o vínculo de cada linha vêm sempre do linhas.json em uso.
+ */
+function manterEmpresasAtuais(indiceNovo, indiceAtual) {
+  if (!indiceNovo || !indiceAtual) return;
+  indiceNovo.empresas = Array.isArray(indiceAtual.empresas) ? indiceAtual.empresas : [];
+  const vinculo = new Map(
+    (indiceAtual.linhas || []).map(l => [String(l.numero || l.id || '').trim().toUpperCase(), l])
+  );
+  for (const l of indiceNovo.linhas || []) {
+    const a = vinculo.get(String(l.numero || l.id || '').trim().toUpperCase());
+    if (a?.empresa_id) {
+      l.empresa_id = a.empresa_id;
+      l.empresa = a.empresa;
+    } else {
+      delete l.empresa_id;
+      l.empresa = a ? a.empresa ?? null : null;
+    }
+  }
+}
+
 function criarBackupVersao(motivo = 'Publicação Admin') {
   if (!fs.existsSync(DADOS_DIR)) return null;
   if (!fs.existsSync(BACKUPS_DIR)) fs.mkdirSync(BACKUPS_DIR, { recursive: true });
@@ -454,9 +477,18 @@ const servidor = http.createServer(async (req, res) => {
       for (const nomeArq of ARQUIVOS_VERSIONADOS) {
         const src = path.join(pastaOrigem, nomeArq);
         if (fs.existsSync(src)) {
-          fs.copyFileSync(src, path.join(DADOS_DIR, nomeArq));
+          let texto = fs.readFileSync(src, 'utf8');
+          if (nomeArq === 'linhas.json') {
+            // Restaurar uma versão de rotas não apaga as empresas cadastradas no painel
+            try {
+              const destinoAtual = path.join(DADOS_DIR, 'linhas.json');
+              const restaurado = JSON.parse(texto);
+              manterEmpresasAtuais(restaurado, JSON.parse(fs.readFileSync(destinoAtual, 'utf8')));
+              texto = JSON.stringify(restaurado, null, 2);
+            } catch (_e) {}
+          }
+          fs.writeFileSync(path.join(DADOS_DIR, nomeArq), texto, 'utf8');
           if (banco?.estaAtivo()) {
-            const texto = fs.readFileSync(src, 'utf8');
             await banco.salvarDocumento(`dados/${nomeArq}`, texto, quemRest);
             if (nomeArq === 'linhas.json') {
               try {
@@ -517,12 +549,14 @@ const servidor = http.createServer(async (req, res) => {
       );
 
       const quemPub = usuarioDaSessao(req) || 'admin';
-      // Tarifa e feriados são editados nas abas do painel, não no editor do mapa: um rascunho antigo
-      // do editor nunca desfaz o que foi salvo lá (regras gerais e a Tarifa Zero de cada linha).
+      // Tarifa, feriados e empresas são editados nas abas do painel, não no editor do mapa: um rascunho
+      // antigo do editor nunca desfaz o que foi salvo lá (regras gerais, Tarifa Zero de cada linha,
+      // empresas cadastradas e as linhas vinculadas a cada uma).
       try {
         const atual = JSON.parse(fs.readFileSync(path.join(DADOS_DIR, 'linhas.json'), 'utf8'));
         if (atual.regras) pacote.indice.regras = atual.regras;
         else delete pacote.indice.regras;
+        manterEmpresasAtuais(pacote.indice, atual);
         const tarifaAtual = new Map((atual.linhas || []).map(l => [String(l.numero || '').toUpperCase(), l]));
         for (const l of pacote.indice.linhas || []) {
           const a = tarifaAtual.get(String(l.numero || '').toUpperCase());

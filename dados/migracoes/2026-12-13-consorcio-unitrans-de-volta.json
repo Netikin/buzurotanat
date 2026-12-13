@@ -1,0 +1,85 @@
+{
+  "id": "2026-12-13-consorcio-unitrans-de-volta",
+  "descricao": "Devolve ao Consórcio Unitrans o texto da página, as empresas do consórcio e as 49 linhas do Lote 2",
+  "criado_em": "2026-12-13T21:26:47.836Z",
+  "base": "banco em 2026-12-13 (site no ar)",
+  "arquivos": {},
+  "empresas": [
+    {
+      "id": "emp-aa5966150c",
+      "nome": "Consórcio Unitrans",
+      "campos": {
+        "observacao": "Consórcio formado pela Unitrans Transporte e Turismo Ltda. e pela Transportes Cidade do Natal Ltda., único habilitado para o Lote 2 (zonas Sul, Leste e Oeste).",
+        "descricao": "O Consórcio Unitrans foi o único participante aprovado (habilitado) para disputar o Lote 2 da licitação dos ônibus de Natal, que reúne as linhas das zonas Sul, Leste e Oeste. Ele é formado por duas empresas: a Unitrans Transporte e Turismo, que opera ônibus urbanos em João Pessoa (PB), e a Transportes Cidade do Natal, que já atua no transporte coletivo de Natal.\n\nComo foi o único aprovado no lote, não há disputa de preço: a comissão da licitação negocia diretamente com o consórcio quanto ele vai receber para operar as linhas. O consórcio só assume as linhas depois que a licitação terminar e o contrato for assinado, o que está previsto para 2027. Até lá, os ônibus seguem com as empresas atuais.",
+        "composicao": [
+          {
+            "nome": "Unitrans Transporte e Turismo Ltda.",
+            "participacao": "89%",
+            "cnpj": "09.250.085/0001-30",
+            "sede": "Av. Diógenes Chianca, BR-230, Km 23, Bloco A, Água Fria, João Pessoa/PB, CEP 58.083-000",
+            "atuacao": "Ônibus urbanos em João Pessoa (PB)"
+          },
+          {
+            "nome": "Transportes Cidade do Natal Ltda.",
+            "participacao": "11%",
+            "cnpj": "09.326.382/0001-12",
+            "sede": "Av. Engenheiro João Hélio Alves Rocha, 2840, Planalto, Natal/RN, CEP 59.073-070",
+            "atuacao": "Transporte coletivo em Natal (RN)"
+          }
+        ],
+        "fonte": "relatório de habilitação da licitação, publicado no Diário Oficial do Município em 8 de dezembro, e reportagens da imprensa local.",
+        "linhas": [
+          "B15",
+          "B16",
+          "B17",
+          "B18",
+          "B19",
+          "B21A",
+          "B21B",
+          "B21C",
+          "E6",
+          "E14A",
+          "E14B",
+          "E15",
+          "R12",
+          "R13A",
+          "R13B",
+          "R14",
+          "R15",
+          "R17",
+          "R18",
+          "R19A",
+          "R19B",
+          "D2",
+          "D3",
+          "D4",
+          "D5",
+          "D7",
+          "D8",
+          "D9",
+          "C3",
+          "C4",
+          "C5",
+          "C6",
+          "C9",
+          "C10",
+          "O-41A",
+          "L-52",
+          "O-59",
+          "585",
+          "587",
+          "O-21",
+          "O-24",
+          "O-33",
+          "O-33A",
+          "L-37",
+          "O-38",
+          "L-46",
+          "L-51",
+          "L-54",
+          "O-83"
+        ]
+      }
+    }
+  ]
+}
