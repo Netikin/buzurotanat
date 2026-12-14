@@ -1494,7 +1494,8 @@
           "N-07",
           "N-72",
           "O-33",
-          "R15"
+          "R15",
+          "N-77"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -2987,7 +2988,8 @@
           "L-37",
           "L-46",
           "L-51",
-          "O-33A"
+          "O-33A",
+          "D8"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -3741,7 +3743,9 @@
           "R17",
           "R18",
           "R19A",
-          "R19B"
+          "R19B",
+          "L-52",
+          "L-51"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -4649,7 +4653,8 @@
           "N-60",
           "N-72",
           "O-33",
-          "R15"
+          "R15",
+          "N-77"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -5424,7 +5429,8 @@
           "O-21",
           "O-38",
           "O-41A",
-          "C9"
+          "C9",
+          "B17"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -5472,7 +5478,9 @@
           "R19B",
           "L-54",
           "C9",
-          "E6"
+          "E6",
+          "N-60",
+          "L-52"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -5697,7 +5705,8 @@
         "sentidos_atendidos": "AMBOS",
         "rotas": [
           "C10",
-          "L-52"
+          "L-52",
+          "L-51"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -5846,7 +5855,8 @@
         "sentidos_atendidos": "AMBOS",
         "rotas": [
           "C10",
-          "O-83"
+          "O-83",
+          "L-52"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -7053,7 +7063,9 @@
           "O-33A",
           "O-41A",
           "N-15",
-          "N-75"
+          "N-75",
+          "E4",
+          "C8"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -7106,7 +7118,12 @@
           "E14A",
           "E5",
           "O-33",
-          "O-41A"
+          "O-41A",
+          "C1",
+          "C2",
+          "R14",
+          "C4",
+          "C6"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -8894,7 +8911,9 @@
           "L-37",
           "L-46",
           "L-51",
-          "O-33A"
+          "O-33A",
+          "C2",
+          "R13B"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -10478,7 +10497,8 @@
           "N-05",
           "N-70",
           "N-72",
-          "N-77"
+          "N-77",
+          "C2"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -10937,7 +10957,8 @@
         "rotas": [
           "D6A",
           "D6B",
-          "N-75"
+          "N-75",
+          "N-84"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -11330,7 +11351,8 @@
           "R5",
           "R7",
           "R9",
-          "N-02"
+          "N-02",
+          "D6B"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -12532,7 +12554,9 @@
           "R10",
           "R2",
           "R9",
-          "N-02"
+          "N-02",
+          "D6B",
+          "C7"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -12589,7 +12613,9 @@
           "R1",
           "R10",
           "R2",
-          "N-02"
+          "N-02",
+          "D6B",
+          "C7"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -13466,10 +13492,13 @@
         "acessivel": "sim",
         "sentidos_atendidos": "AMBOS",
         "rotas": [
-          "N-75"
+          "N-75",
+          "C1",
+          "C8"
         ],
         "dias_semana": [
-          "dias_uteis_sabados"
+          "dias_uteis_sabados",
+          "domingos_feriados"
         ],
         "dia_rotulo": "Dias úteis, sábados, domingos e feriados",
         "integracoes_descricao": [],
@@ -13610,7 +13639,9 @@
         "sentidos_atendidos": "AMBOS",
         "rotas": [
           "N-75",
-          "R1"
+          "R1",
+          "C1",
+          "C8"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -13727,7 +13758,9 @@
         "sentidos_atendidos": "IDA",
         "rotas": [
           "N-75",
-          "R1"
+          "R1",
+          "C1",
+          "C8"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -14178,7 +14211,8 @@
         "sentidos_atendidos": "AMBOS",
         "rotas": [
           "N-15",
-          "N-60"
+          "N-60",
+          "C1"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -14799,7 +14833,8 @@
           "N-15",
           "N-60",
           "N-84",
-          "N-02"
+          "N-02",
+          "D6A"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -17128,7 +17163,8 @@
           "B4",
           "B6A",
           "C1",
-          "C8"
+          "C8",
+          "B6B"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -19008,7 +19044,8 @@
         "sentidos_atendidos": "IDA",
         "rotas": [
           "C1",
-          "N-75"
+          "N-75",
+          "N-84"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -20274,7 +20311,8 @@
           "O-33",
           "L-37",
           "N-75",
-          "L-46"
+          "L-46",
+          "L-51"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -20938,7 +20976,8 @@
         "sentidos_atendidos": "VOLTA",
         "rotas": [
           "E6",
-          "E7"
+          "E7",
+          "R2"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -21271,7 +21310,13 @@
           "E7",
           "N-02",
           "N-15",
-          "N-27"
+          "N-27",
+          "N-05",
+          "N-07",
+          "N-60",
+          "N-70",
+          "N-72",
+          "N-77"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -21973,7 +22018,12 @@
           "R19B",
           "L-37",
           "L-54",
-          "L-46"
+          "L-46",
+          "N-07",
+          "N-60",
+          "N-72",
+          "N-77",
+          "L-52"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -22446,7 +22496,8 @@
           "L-37",
           "L-54",
           "E6",
-          "L-46"
+          "L-46",
+          "N-60"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -22539,7 +22590,8 @@
           "E6",
           "L-37",
           "L-54",
-          "L-46"
+          "L-46",
+          "N-77"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -22936,7 +22988,17 @@
           "E7",
           "N-02",
           "N-15",
-          "N-27"
+          "N-27",
+          "D6B",
+          "C1",
+          "C2",
+          "C7",
+          "N-05",
+          "N-07",
+          "N-60",
+          "N-70",
+          "N-72",
+          "N-77"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -23721,7 +23783,8 @@
         "sentidos_atendidos": "VOLTA",
         "rotas": [
           "R13A",
-          "N-75"
+          "N-75",
+          "N-84"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -23784,7 +23847,8 @@
         "acessivel": "sim",
         "sentidos_atendidos": "VOLTA",
         "rotas": [
-          "N-75"
+          "N-75",
+          "N-84"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -24470,7 +24534,13 @@
           "E7",
           "N-02",
           "N-15",
-          "N-27"
+          "N-27",
+          "N-05",
+          "N-07",
+          "N-60",
+          "N-70",
+          "N-72",
+          "N-77"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -24594,7 +24664,15 @@
           "E7",
           "N-15",
           "N-27",
-          "E6"
+          "E6",
+          "D6B",
+          "C2",
+          "N-05",
+          "N-07",
+          "N-60",
+          "N-70",
+          "N-72",
+          "N-77"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -24718,7 +24796,8 @@
           "E6",
           "E7",
           "N-02",
-          "N-15"
+          "N-15",
+          "N-60"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -25281,7 +25360,13 @@
           "E7",
           "N-15",
           "N-27",
-          "E6"
+          "E6",
+          "N-05",
+          "N-07",
+          "N-60",
+          "N-70",
+          "N-72",
+          "N-77"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -26121,7 +26206,9 @@
         "acessivel": "sim",
         "sentidos_atendidos": "VOLTA",
         "rotas": [
-          "B9"
+          "B9",
+          "N-70",
+          "N-77"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -26431,7 +26518,8 @@
           "L-37",
           "L-54",
           "E6",
-          "L-46"
+          "L-46",
+          "N-60"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -26528,7 +26616,16 @@
           "L-54",
           "C9",
           "E6",
-          "L-46"
+          "L-46",
+          "C7",
+          "C8",
+          "N-07",
+          "N-60",
+          "N-72",
+          "N-77",
+          "R15",
+          "L-52",
+          "L-51"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -27287,7 +27384,13 @@
         "sentidos_atendidos": "IDA",
         "rotas": [
           "N-02",
-          "N-15"
+          "N-15",
+          "E5",
+          "E3",
+          "E4",
+          "D6B",
+          "C1",
+          "C7"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -27325,7 +27428,13 @@
         "rotas": [
           "R8",
           "N-02",
-          "N-15"
+          "N-15",
+          "E5",
+          "E3",
+          "E4",
+          "D6B",
+          "C1",
+          "C7"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -27743,7 +27852,9 @@
         "sentidos_atendidos": "IDA",
         "rotas": [
           "B4",
-          "R5"
+          "R5",
+          "C1",
+          "C8"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -27807,7 +27918,9 @@
         "acessivel": "sim",
         "sentidos_atendidos": "IDA",
         "rotas": [
-          "B4"
+          "B4",
+          "C1",
+          "C8"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -27870,7 +27983,8 @@
         "acessivel": "sim",
         "sentidos_atendidos": "IDA",
         "rotas": [
-          "B4"
+          "B4",
+          "B6B"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -27982,7 +28096,8 @@
         "sentidos_atendidos": "IDA",
         "rotas": [
           "B6A",
-          "B6B"
+          "B6B",
+          "B4"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -28018,7 +28133,8 @@
         "acessivel": "sim",
         "sentidos_atendidos": "IDA",
         "rotas": [
-          "R5"
+          "R5",
+          "B4"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -28161,7 +28277,8 @@
         "acessivel": "sim",
         "sentidos_atendidos": "VOLTA",
         "rotas": [
-          "R5"
+          "R5",
+          "B6B"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -28198,7 +28315,8 @@
         "sentidos_atendidos": "VOLTA",
         "rotas": [
           "B4",
-          "B6A"
+          "B6A",
+          "B6B"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -29028,7 +29146,8 @@
         "acessivel": "sim",
         "sentidos_atendidos": "IDA",
         "rotas": [
-          "R5"
+          "R5",
+          "B6A"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -29377,7 +29496,10 @@
         "acessivel": "sim",
         "sentidos_atendidos": "VOLTA",
         "rotas": [
-          "R5"
+          "R5",
+          "B6B",
+          "C1",
+          "C8"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -29413,7 +29535,9 @@
         "sentidos_atendidos": "VOLTA",
         "rotas": [
           "B6B",
-          "R5"
+          "R5",
+          "C1",
+          "C8"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -30468,7 +30592,8 @@
         "acessivel": "sim",
         "sentidos_atendidos": "VOLTA",
         "rotas": [
-          "R8"
+          "R8",
+          "N-72"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -31317,7 +31442,9 @@
         "acessivel": "sim",
         "sentidos_atendidos": "VOLTA",
         "rotas": [
-          "C7"
+          "C7",
+          "R2",
+          "C2"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -32195,7 +32322,12 @@
         "rotas": [
           "R7",
           "N-02",
-          "N-15"
+          "N-15",
+          "E5",
+          "E3",
+          "E4",
+          "D6B",
+          "C1"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -32494,7 +32626,9 @@
         "acessivel": "sim",
         "sentidos_atendidos": "IDA",
         "rotas": [
-          "R5"
+          "R5",
+          "R8",
+          "C7"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -32709,7 +32843,9 @@
         "acessivel": "sim",
         "sentidos_atendidos": "VOLTA",
         "rotas": [
-          "C2"
+          "C2",
+          "R5",
+          "R8"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -33088,7 +33224,8 @@
         "acessivel": "sim",
         "sentidos_atendidos": "VOLTA",
         "rotas": [
-          "C2"
+          "C2",
+          "R8"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -33883,7 +34020,10 @@
         "sentidos_atendidos": "VOLTA",
         "rotas": [
           "R1",
-          "N-27"
+          "N-27",
+          "R7",
+          "C2",
+          "C7"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -34241,7 +34381,8 @@
         "acessivel": "sim",
         "sentidos_atendidos": "IDA",
         "rotas": [
-          "R8"
+          "R8",
+          "N-72"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -34445,7 +34586,8 @@
         "acessivel": "sim",
         "sentidos_atendidos": "VOLTA",
         "rotas": [
-          "R8"
+          "R8",
+          "N-72"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -35382,7 +35524,8 @@
           "E3",
           "E4",
           "E5",
-          "N-75"
+          "N-75",
+          "N-84"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -37916,7 +38059,8 @@
         "rotas": [
           "R14",
           "L-37",
-          "L-46"
+          "L-46",
+          "R13A"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -38967,7 +39111,8 @@
         "sentidos_atendidos": "IDA",
         "rotas": [
           "E3",
-          "N-75"
+          "N-75",
+          "N-84"
         ],
         "dias_semana": [
           "dias_uteis_sabados"
@@ -40793,7 +40938,8 @@
         "sentidos_atendidos": "VOLTA",
         "rotas": [
           "R13A",
-          "N-75"
+          "N-75",
+          "N-84"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -41672,7 +41818,8 @@
         "sentidos_atendidos": "IDA",
         "rotas": [
           "C8",
-          "N-15"
+          "N-15",
+          "C1"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -42639,7 +42786,9 @@
         "sentidos_atendidos": "IDA",
         "rotas": [
           "R17",
-          "O-33"
+          "O-33",
+          "C5",
+          "L-51"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -43093,7 +43242,8 @@
         "sentidos_atendidos": "VOLTA",
         "rotas": [
           "C5",
-          "O-33A"
+          "O-33A",
+          "E5"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -44008,7 +44158,8 @@
           "R15",
           "R17",
           "O-33",
-          "C9"
+          "C9",
+          "R12"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -44816,7 +44967,8 @@
         "sentidos_atendidos": "VOLTA",
         "rotas": [
           "R13A",
-          "N-75"
+          "N-75",
+          "N-84"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -46098,7 +46250,10 @@
         "sentidos_atendidos": "VOLTA",
         "rotas": [
           "D5",
-          "O-41A"
+          "O-41A",
+          "E14A",
+          "E14B",
+          "E15"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -46386,7 +46541,11 @@
         "acessivel": "sim",
         "sentidos_atendidos": "IDA",
         "rotas": [
-          "D8"
+          "D8",
+          "C1",
+          "C2",
+          "C4",
+          "C6"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -47255,7 +47414,9 @@
         "sentidos_atendidos": "VOLTA",
         "rotas": [
           "E15",
-          "O-41A"
+          "O-41A",
+          "E14A",
+          "E14B"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -47318,7 +47479,11 @@
         "sentidos_atendidos": "VOLTA",
         "rotas": [
           "C6",
-          "O-41A"
+          "O-41A",
+          "E14A",
+          "E14B",
+          "E15",
+          "D5"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -51141,7 +51306,8 @@
         "sentidos_atendidos": "VOLTA",
         "rotas": [
           "B15",
-          "O-41A"
+          "O-41A",
+          "C4"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -57021,7 +57187,8 @@
           "R18"
         ],
         "dias_semana": [
-          "domingos_feriados"
+          "domingos_feriados",
+          "dias_uteis_sabados"
         ],
         "dia_rotulo": "Domingos e feriados",
         "integracoes_descricao": [],
@@ -58098,7 +58265,8 @@
         "acessivel": "sim",
         "sentidos_atendidos": "IDA",
         "rotas": [
-          "D9"
+          "D9",
+          "R19B"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -59647,7 +59815,8 @@
         "acessivel": "sim",
         "sentidos_atendidos": "VOLTA",
         "rotas": [
-          "C6"
+          "C6",
+          "D3"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -59977,7 +60146,8 @@
         "acessivel": "sim",
         "sentidos_atendidos": "VOLTA",
         "rotas": [
-          "C6"
+          "C6",
+          "D4"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -60012,7 +60182,8 @@
         "acessivel": "sim",
         "sentidos_atendidos": "VOLTA",
         "rotas": [
-          "C6"
+          "C6",
+          "D4"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -60579,7 +60750,8 @@
         "acessivel": "sim",
         "sentidos_atendidos": "VOLTA",
         "rotas": [
-          "D5"
+          "D5",
+          "C5"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -61082,7 +61254,8 @@
         "sentidos_atendidos": "IDA",
         "rotas": [
           "D6A",
-          "N-15"
+          "N-15",
+          "N-84"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -64862,7 +65035,8 @@
         "rotas": [
           "B6A",
           "C1",
-          "C8"
+          "C8",
+          "B4"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -66242,7 +66416,8 @@
         "acessivel": "sim",
         "sentidos_atendidos": "VOLTA",
         "rotas": [
-          "D9"
+          "D9",
+          "C3"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -67843,7 +68018,8 @@
         "rotas": [
           "C5",
           "L-37",
-          "C9"
+          "C9",
+          "L-51"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -68461,7 +68637,8 @@
         "acessivel": "sim",
         "sentidos_atendidos": "IDA",
         "rotas": [
-          "C7"
+          "C7",
+          "B4"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -68612,7 +68789,8 @@
         "acessivel": "sim",
         "sentidos_atendidos": "VOLTA",
         "rotas": [
-          "C7"
+          "C7",
+          "C2"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -69459,7 +69637,8 @@
         "sentidos_atendidos": "VOLTA",
         "rotas": [
           "C8",
-          "N-75"
+          "N-75",
+          "N-84"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -74520,7 +74699,8 @@
           "C2",
           "N-05",
           "N-72",
-          "R7"
+          "R7",
+          "C7"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -74764,7 +74944,14 @@
         "sentidos_atendidos": "AUTO",
         "rotas": [
           "N-05",
-          "R7"
+          "R7",
+          "R1",
+          "R2",
+          "R8",
+          "D6A",
+          "C2",
+          "N-07",
+          "N-27"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -75009,7 +75196,8 @@
           "N-05",
           "N-70",
           "N-72",
-          "N-77"
+          "N-77",
+          "B9"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -75055,7 +75243,8 @@
           "N-05",
           "N-70",
           "N-72",
-          "N-77"
+          "N-77",
+          "B9"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -75102,7 +75291,8 @@
           "N-05",
           "N-70",
           "N-72",
-          "N-77"
+          "N-77",
+          "B9"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -75432,7 +75622,9 @@
           "D2",
           "N-05",
           "N-15",
-          "N-70"
+          "N-70",
+          "E7",
+          "N-27"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -75479,7 +75671,9 @@
           "D2",
           "N-05",
           "N-15",
-          "N-70"
+          "N-70",
+          "E7",
+          "N-27"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -75526,7 +75720,9 @@
           "D2",
           "N-05",
           "N-15",
-          "N-70"
+          "N-70",
+          "E7",
+          "N-27"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -75574,7 +75770,9 @@
           "N-05",
           "N-15",
           "N-70",
-          "O-59"
+          "O-59",
+          "E7",
+          "N-27"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -75623,7 +75821,9 @@
           "N-05",
           "N-15",
           "N-70",
-          "O-59"
+          "O-59",
+          "E7",
+          "N-27"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -75675,7 +75875,10 @@
           "N-05",
           "N-15",
           "N-70",
-          "O-59"
+          "O-59",
+          "E7",
+          "N-27",
+          "O-21"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -75730,7 +75933,10 @@
           "N-05",
           "N-15",
           "N-70",
-          "O-59"
+          "O-59",
+          "E7",
+          "N-27",
+          "O-21"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -75788,7 +75994,12 @@
           "N-70",
           "O-38",
           "O-59",
-          "R14"
+          "R14",
+          "E7",
+          "N-27",
+          "N-75",
+          "O-21",
+          "L-54"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -75850,7 +76061,12 @@
           "N-70",
           "O-38",
           "O-59",
-          "R14"
+          "R14",
+          "E7",
+          "N-27",
+          "N-75",
+          "O-21",
+          "L-54"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -75909,7 +76125,12 @@
           "N-15",
           "N-70",
           "O-38",
-          "O-59"
+          "O-59",
+          "E7",
+          "N-27",
+          "N-75",
+          "O-21",
+          "L-54"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -75961,7 +76182,9 @@
           "N-05",
           "N-70",
           "N-84",
-          "O-41A"
+          "O-41A",
+          "N-75",
+          "N-15"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -76006,7 +76229,9 @@
           "N-05",
           "N-70",
           "N-84",
-          "O-41A"
+          "O-41A",
+          "N-75",
+          "N-15"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -76064,7 +76289,9 @@
           "O-38",
           "O-41A",
           "O-59",
-          "R13B"
+          "R13B",
+          "N-75",
+          "L-37"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -76335,7 +76562,8 @@
           "N-15",
           "N-70",
           "O-38",
-          "O-59"
+          "O-59",
+          "L-54"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -76386,7 +76614,9 @@
           "N-05",
           "N-15",
           "N-70",
-          "O-59"
+          "O-59",
+          "E7",
+          "N-27"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -76434,7 +76664,9 @@
           "N-05",
           "N-15",
           "N-70",
-          "O-59"
+          "O-59",
+          "E7",
+          "N-27"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -76481,7 +76713,9 @@
           "D2",
           "N-05",
           "N-15",
-          "N-70"
+          "N-70",
+          "E7",
+          "N-27"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -76528,7 +76762,9 @@
           "D2",
           "N-05",
           "N-15",
-          "N-70"
+          "N-70",
+          "E7",
+          "N-27"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -76741,7 +76977,8 @@
           "N-05",
           "N-70",
           "N-72",
-          "N-77"
+          "N-77",
+          "B9"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -77074,7 +77311,8 @@
         "rotas": [
           "C7",
           "N-05",
-          "R7"
+          "R7",
+          "N-72"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -77437,7 +77675,8 @@
         "rotas": [
           "C2",
           "N-05",
-          "N-72"
+          "N-72",
+          "C7"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -77632,7 +77871,8 @@
         "sentidos_atendidos": "AUTO",
         "rotas": [
           "N-07",
-          "R7"
+          "R7",
+          "N-27"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -77671,7 +77911,8 @@
         "sentidos_atendidos": "AUTO",
         "rotas": [
           "N-07",
-          "R7"
+          "R7",
+          "N-27"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -77748,7 +77989,8 @@
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
         "rotas": [
-          "N-07"
+          "N-07",
+          "N-27"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -77785,7 +78027,8 @@
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
         "rotas": [
-          "N-07"
+          "N-07",
+          "N-27"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -77822,7 +78065,8 @@
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
         "rotas": [
-          "N-07"
+          "N-07",
+          "N-27"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -77861,7 +78105,9 @@
         "sentidos_atendidos": "AUTO",
         "rotas": [
           "C7",
-          "N-07"
+          "N-07",
+          "C2",
+          "N-27"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -77900,7 +78146,8 @@
         "sentidos_atendidos": "AUTO",
         "rotas": [
           "C7",
-          "N-07"
+          "N-07",
+          "N-27"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -77978,7 +78225,8 @@
         "sentidos_atendidos": "AUTO",
         "rotas": [
           "C7",
-          "N-07"
+          "N-07",
+          "N-27"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -78017,7 +78265,8 @@
         "sentidos_atendidos": "AUTO",
         "rotas": [
           "C7",
-          "N-07"
+          "N-07",
+          "N-27"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -78056,7 +78305,8 @@
         "sentidos_atendidos": "AUTO",
         "rotas": [
           "C7",
-          "N-07"
+          "N-07",
+          "N-27"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -78095,7 +78345,8 @@
         "sentidos_atendidos": "AUTO",
         "rotas": [
           "C7",
-          "N-07"
+          "N-07",
+          "N-27"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -78134,7 +78385,9 @@
         "sentidos_atendidos": "AUTO",
         "rotas": [
           "C7",
-          "N-07"
+          "N-07",
+          "C2",
+          "N-27"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -78220,7 +78473,12 @@
           "D6B",
           "N-07",
           "R7",
-          "R8"
+          "R8",
+          "R1",
+          "R2",
+          "D6A",
+          "C2",
+          "N-27"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -78262,7 +78520,8 @@
         "rotas": [
           "C7",
           "N-07",
-          "R7"
+          "R7",
+          "N-27"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -78303,7 +78562,8 @@
         "rotas": [
           "C7",
           "N-07",
-          "R7"
+          "R7",
+          "N-27"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -78343,7 +78603,8 @@
         "sentidos_atendidos": "AUTO",
         "rotas": [
           "N-07",
-          "R7"
+          "R7",
+          "N-27"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -78586,7 +78847,8 @@
           "N-07",
           "N-60",
           "N-72",
-          "N-77"
+          "N-77",
+          "D4"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -78717,7 +78979,9 @@
           "R17",
           "R18",
           "R19A",
-          "R19B"
+          "R19B",
+          "L-52",
+          "L-51"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -79339,7 +79603,8 @@
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
         "rotas": [
-          "N-07"
+          "N-07",
+          "N-27"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -79454,7 +79719,8 @@
         "sentidos_atendidos": "AUTO",
         "rotas": [
           "C2",
-          "N-07"
+          "N-07",
+          "N-27"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -79536,7 +79802,8 @@
         "sentidos_atendidos": "AUTO",
         "rotas": [
           "C2",
-          "N-07"
+          "N-07",
+          "N-27"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -79575,7 +79842,8 @@
         "sentidos_atendidos": "AUTO",
         "rotas": [
           "C2",
-          "N-07"
+          "N-07",
+          "N-27"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -79692,7 +79960,8 @@
         "sentidos_atendidos": "AUTO",
         "rotas": [
           "C2",
-          "N-07"
+          "N-07",
+          "N-27"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -79769,7 +80038,8 @@
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
         "rotas": [
-          "N-07"
+          "N-07",
+          "N-27"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -79844,7 +80114,8 @@
         "sentidos_atendidos": "AUTO",
         "rotas": [
           "N-07",
-          "R7"
+          "R7",
+          "N-27"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -79883,7 +80154,8 @@
         "sentidos_atendidos": "AUTO",
         "rotas": [
           "N-07",
-          "R7"
+          "R7",
+          "N-27"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -79922,7 +80194,8 @@
         "sentidos_atendidos": "AUTO",
         "rotas": [
           "N-07",
-          "R7"
+          "R7",
+          "N-27"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -80045,7 +80318,8 @@
           "O-38",
           "O-41A",
           "O-59",
-          "R13B"
+          "R13B",
+          "N-27"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -80111,7 +80385,8 @@
           "N-15",
           "N-70",
           "O-38",
-          "O-59"
+          "O-59",
+          "N-27"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -80162,7 +80437,10 @@
           "N-15",
           "N-70",
           "O-38",
-          "O-59"
+          "O-59",
+          "E7",
+          "N-75",
+          "L-54"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -80217,7 +80495,10 @@
           "N-15",
           "N-70",
           "O-38",
-          "O-59"
+          "O-59",
+          "E7",
+          "N-75",
+          "L-54"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -80381,7 +80662,8 @@
         "sentidos_atendidos": "AUTO",
         "rotas": [
           "O-38",
-          "O-41A"
+          "O-41A",
+          "O-33"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -80497,7 +80779,8 @@
         "sentidos_atendidos": "AUTO",
         "rotas": [
           "O-38",
-          "O-41A"
+          "O-41A",
+          "O-83"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -80538,7 +80821,8 @@
         "sentidos_atendidos": "AUTO",
         "rotas": [
           "O-38",
-          "O-41A"
+          "O-41A",
+          "O-83"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -80579,7 +80863,8 @@
         "sentidos_atendidos": "AUTO",
         "rotas": [
           "O-38",
-          "O-41A"
+          "O-41A",
+          "C9"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -80620,7 +80905,8 @@
         "rotas": [
           "C4",
           "O-38",
-          "O-41A"
+          "O-41A",
+          "O-83"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -80664,7 +80950,8 @@
           "B16",
           "C4",
           "O-38",
-          "O-41A"
+          "O-41A",
+          "O-21"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -80711,7 +80998,8 @@
           "B16",
           "C4",
           "O-38",
-          "O-41A"
+          "O-41A",
+          "O-21"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -81210,7 +81498,8 @@
           "C5",
           "E14A",
           "E5",
-          "O-41A"
+          "O-41A",
+          "O-33"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -81255,7 +81544,8 @@
           "C5",
           "E14A",
           "E5",
-          "O-41A"
+          "O-41A",
+          "O-33"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -81300,7 +81590,8 @@
           "C5",
           "E14A",
           "E5",
-          "O-41A"
+          "O-41A",
+          "O-33"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -81345,7 +81636,8 @@
           "C5",
           "E14A",
           "E5",
-          "O-41A"
+          "O-41A",
+          "O-33"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -81390,7 +81682,8 @@
           "C5",
           "E14A",
           "E5",
-          "O-41A"
+          "O-41A",
+          "O-33"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -81436,7 +81729,8 @@
           "C5",
           "E14A",
           "E5",
-          "O-41A"
+          "O-41A",
+          "O-33"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -81617,7 +81911,8 @@
           "C5",
           "E14B",
           "E5",
-          "O-41A"
+          "O-41A",
+          "O-33"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -81663,7 +81958,8 @@
           "C5",
           "E14B",
           "E5",
-          "O-41A"
+          "O-41A",
+          "O-33"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -81709,7 +82005,8 @@
           "C5",
           "E14B",
           "E5",
-          "O-41A"
+          "O-41A",
+          "O-33"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -81879,7 +82176,8 @@
           "E14B",
           "E15",
           "O-38",
-          "O-41A"
+          "O-41A",
+          "O-21"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -81966,7 +82264,8 @@
         "rotas": [
           "C4",
           "O-38",
-          "O-41A"
+          "O-41A",
+          "B17"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -82092,7 +82391,9 @@
           "B15",
           "B16",
           "O-38",
-          "O-41A"
+          "O-41A",
+          "C9",
+          "O-21"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -82138,7 +82439,9 @@
           "B15",
           "B16",
           "O-38",
-          "O-41A"
+          "O-41A",
+          "C9",
+          "O-21"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -82185,7 +82488,9 @@
           "B15",
           "B16",
           "O-38",
-          "O-41A"
+          "O-41A",
+          "C9",
+          "O-21"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -82229,7 +82534,9 @@
         "sentidos_atendidos": "AUTO",
         "rotas": [
           "O-38",
-          "O-41A"
+          "O-41A",
+          "C9",
+          "O-83"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -82270,7 +82577,9 @@
         "sentidos_atendidos": "AUTO",
         "rotas": [
           "O-38",
-          "O-41A"
+          "O-41A",
+          "C4",
+          "O-83"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -82309,7 +82618,8 @@
         "sentidos_atendidos": "AUTO",
         "rotas": [
           "O-38",
-          "O-41A"
+          "O-41A",
+          "O-83"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -82385,7 +82695,8 @@
         "sentidos_atendidos": "AUTO",
         "rotas": [
           "O-38",
-          "O-41A"
+          "O-41A",
+          "O-33"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -82475,7 +82786,9 @@
           "N-84",
           "O-38",
           "O-59",
-          "R13B"
+          "R13B",
+          "N-75",
+          "L-37"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -82569,7 +82882,8 @@
         "sentidos_atendidos": "AUTO",
         "rotas": [
           "C6",
-          "L-52"
+          "L-52",
+          "L-54"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -82609,7 +82923,8 @@
         "sentidos_atendidos": "AUTO",
         "rotas": [
           "C6",
-          "L-52"
+          "L-52",
+          "L-54"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -82650,7 +82965,8 @@
         "rotas": [
           "C10",
           "L-52",
-          "R18"
+          "R18",
+          "O-83"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -82691,7 +83007,8 @@
         "rotas": [
           "C10",
           "L-52",
-          "R18"
+          "R18",
+          "O-83"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -83005,7 +83322,8 @@
         "sentidos_atendidos": "AUTO",
         "rotas": [
           "C10",
-          "L-52"
+          "L-52",
+          "O-83"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -83045,7 +83363,8 @@
         "sentidos_atendidos": "AUTO",
         "rotas": [
           "C10",
-          "L-52"
+          "L-52",
+          "O-83"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -83085,7 +83404,8 @@
         "sentidos_atendidos": "AUTO",
         "rotas": [
           "C10",
-          "L-52"
+          "L-52",
+          "L-51"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -83204,7 +83524,8 @@
         "rotas": [
           "C10",
           "L-52",
-          "R18"
+          "R18",
+          "O-83"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -83294,7 +83615,8 @@
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
         "rotas": [
-          "L-52"
+          "L-52",
+          "L-54"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -83333,7 +83655,8 @@
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
         "rotas": [
-          "L-52"
+          "L-52",
+          "L-54"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -83371,7 +83694,8 @@
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
         "rotas": [
-          "L-52"
+          "L-52",
+          "L-54"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -83415,7 +83739,11 @@
           "L-51",
           "L-52",
           "N-84",
-          "R13A"
+          "R13A",
+          "N-75",
+          "O-59",
+          "L-37",
+          "O-38"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -83465,7 +83793,8 @@
           "L-51",
           "L-52",
           "N-84",
-          "R13A"
+          "R13A",
+          "L-37"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -83518,7 +83847,8 @@
           "N-84",
           "O-38",
           "O-59",
-          "R13B"
+          "R13B",
+          "L-37"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -83565,10 +83895,12 @@
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
         "rotas": [
-          "O-59"
+          "O-59",
+          "587"
         ],
         "dias_semana": [
-          "dias_uteis_sabados"
+          "dias_uteis_sabados",
+          "domingos_feriados"
         ],
         "dia_rotulo": "",
         "integracoes_descricao": [],
@@ -84284,7 +84616,8 @@
         "rotas": [
           "D3",
           "D4",
-          "O-59"
+          "O-59",
+          "C9"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -84367,7 +84700,10 @@
         "sentidos_atendidos": "AUTO",
         "rotas": [
           "D4",
-          "O-59"
+          "O-59",
+          "D3",
+          "C4",
+          "C9"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -84407,7 +84743,9 @@
         "sentidos_atendidos": "AUTO",
         "rotas": [
           "D4",
-          "O-59"
+          "O-59",
+          "C4",
+          "C9"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -84447,7 +84785,9 @@
         "sentidos_atendidos": "AUTO",
         "rotas": [
           "D4",
-          "O-59"
+          "O-59",
+          "C4",
+          "C9"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -85278,7 +85618,8 @@
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
         "rotas": [
-          "O-59"
+          "O-59",
+          "C9"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -85316,7 +85657,8 @@
         "sentidos_atendidos": "AUTO",
         "rotas": [
           "D4",
-          "O-59"
+          "O-59",
+          "C9"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -85357,7 +85699,8 @@
           "C4",
           "D3",
           "D4",
-          "O-59"
+          "O-59",
+          "C9"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -85746,7 +86089,8 @@
           "O-59"
         ],
         "dias_semana": [
-          "dias_uteis_sabados"
+          "dias_uteis_sabados",
+          "domingos_feriados"
         ],
         "dia_rotulo": "",
         "integracoes_descricao": [],
@@ -85783,7 +86127,8 @@
           "O-59"
         ],
         "dias_semana": [
-          "dias_uteis_sabados"
+          "dias_uteis_sabados",
+          "domingos_feriados"
         ],
         "dia_rotulo": "",
         "integracoes_descricao": [],
@@ -85896,7 +86241,8 @@
         "sentidos_atendidos": "AUTO",
         "rotas": [
           "N-15",
-          "N-60"
+          "N-60",
+          "C1"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -87341,7 +87687,8 @@
         "rotas": [
           "C7",
           "N-70",
-          "N-77"
+          "N-77",
+          "C2"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -88384,7 +88731,8 @@
         "rotas": [
           "C2",
           "D6A",
-          "N-84"
+          "N-84",
+          "D6B"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -88426,7 +88774,8 @@
           "D6A",
           "N-15",
           "N-60",
-          "N-84"
+          "N-84",
+          "D6B"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -89857,7 +90206,9 @@
         "ativo": true,
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
-        "rotas": [],
+        "rotas": [
+          "L-37"
+        ],
         "dias_semana": [
           "dias_uteis_sabados",
           "domingos_feriados"
@@ -89893,7 +90244,9 @@
         "ativo": true,
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
-        "rotas": [],
+        "rotas": [
+          "L-37"
+        ],
         "dias_semana": [
           "dias_uteis_sabados",
           "domingos_feriados"
@@ -89929,7 +90282,9 @@
         "ativo": true,
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
-        "rotas": [],
+        "rotas": [
+          "O-83"
+        ],
         "dias_semana": [
           "domingos_feriados",
           "dias_uteis_sabados"
@@ -90153,7 +90508,9 @@
         "ativo": true,
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
-        "rotas": [],
+        "rotas": [
+          "O-33A"
+        ],
         "dias_semana": [
           "dias_uteis_sabados",
           "domingos_feriados"
@@ -90189,7 +90546,9 @@
         "ativo": true,
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
-        "rotas": [],
+        "rotas": [
+          "O-33A"
+        ],
         "dias_semana": [
           "dias_uteis_sabados",
           "domingos_feriados"
@@ -90228,7 +90587,8 @@
         "sentidos_atendidos": "AUTO",
         "rotas": [
           "C5",
-          "E5"
+          "E5",
+          "O-33A"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -90270,7 +90630,8 @@
         "sentidos_atendidos": "AUTO",
         "rotas": [
           "C5",
-          "E5"
+          "E5",
+          "O-33A"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -90480,7 +90841,8 @@
         "rotas": [
           "C5",
           "D5",
-          "E5"
+          "E5",
+          "O-33A"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -90521,7 +90883,9 @@
         "ativo": true,
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
-        "rotas": [],
+        "rotas": [
+          "O-33A"
+        ],
         "dias_semana": [
           "dias_uteis_sabados",
           "domingos_feriados"
@@ -90633,7 +90997,10 @@
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
         "rotas": [
-          "C5"
+          "C5",
+          "O-83",
+          "O-33",
+          "O-33A"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -90674,7 +91041,10 @@
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
         "rotas": [
-          "C5"
+          "C5",
+          "O-83",
+          "O-33",
+          "O-33A"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -90824,7 +91194,9 @@
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
         "rotas": [
-          "C5"
+          "C5",
+          "O-33",
+          "O-33A"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -90940,7 +91312,8 @@
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
         "rotas": [
-          "O-38"
+          "O-38",
+          "O-33"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -90980,7 +91353,9 @@
         "sentidos_atendidos": "AUTO",
         "rotas": [
           "E14A",
-          "L-51"
+          "L-51",
+          "L-37",
+          "O-33"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -91023,7 +91398,10 @@
         "sentidos_atendidos": "AUTO",
         "rotas": [
           "E14A",
-          "L-51"
+          "L-51",
+          "L-46",
+          "L-37",
+          "O-33A"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -91068,7 +91446,10 @@
           "C8",
           "E14A",
           "E4",
-          "L-51"
+          "L-51",
+          "L-46",
+          "L-37",
+          "O-33A"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -91114,7 +91495,10 @@
           "C8",
           "E14A",
           "E4",
-          "L-51"
+          "L-51",
+          "L-46",
+          "L-37",
+          "O-33A"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -91159,7 +91543,8 @@
           "C8",
           "E14A",
           "E4",
-          "L-51"
+          "L-51",
+          "O-33A"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -91204,7 +91589,10 @@
           "C8",
           "E14A",
           "E4",
-          "L-51"
+          "L-51",
+          "L-46",
+          "L-37",
+          "O-33A"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -91249,7 +91637,10 @@
           "C8",
           "E14A",
           "E4",
-          "L-51"
+          "L-51",
+          "L-46",
+          "L-37",
+          "O-33A"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -91294,7 +91685,10 @@
           "C8",
           "E14A",
           "E4",
-          "L-51"
+          "L-51",
+          "L-46",
+          "L-37",
+          "O-33A"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -91494,7 +91888,8 @@
         "rotas": [
           "C5",
           "L-51",
-          "R17"
+          "R17",
+          "L-37"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -91537,7 +91932,8 @@
         "rotas": [
           "C5",
           "L-51",
-          "R17"
+          "R17",
+          "L-37"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -91656,7 +92052,9 @@
         "ativo": true,
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
-        "rotas": [],
+        "rotas": [
+          "L-37"
+        ],
         "dias_semana": [
           "dias_uteis_sabados",
           "domingos_feriados"
@@ -91692,7 +92090,9 @@
         "ativo": true,
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
-        "rotas": [],
+        "rotas": [
+          "L-37"
+        ],
         "dias_semana": [
           "dias_uteis_sabados",
           "domingos_feriados"
@@ -91727,7 +92127,9 @@
         "ativo": true,
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
-        "rotas": [],
+        "rotas": [
+          "L-37"
+        ],
         "dias_semana": [
           "dias_uteis_sabados",
           "domingos_feriados"
@@ -91762,7 +92164,9 @@
         "ativo": true,
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
-        "rotas": [],
+        "rotas": [
+          "L-37"
+        ],
         "dias_semana": [
           "dias_uteis_sabados",
           "domingos_feriados"
@@ -91798,7 +92202,9 @@
         "ativo": true,
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
-        "rotas": [],
+        "rotas": [
+          "L-37"
+        ],
         "dias_semana": [
           "dias_uteis_sabados",
           "domingos_feriados"
@@ -91833,7 +92239,9 @@
         "ativo": true,
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
-        "rotas": [],
+        "rotas": [
+          "L-37"
+        ],
         "dias_semana": [
           "dias_uteis_sabados",
           "domingos_feriados"
@@ -91869,7 +92277,9 @@
         "ativo": true,
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
-        "rotas": [],
+        "rotas": [
+          "L-37"
+        ],
         "dias_semana": [
           "dias_uteis_sabados",
           "domingos_feriados"
@@ -91904,7 +92314,10 @@
         "ativo": true,
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
-        "rotas": [],
+        "rotas": [
+          "C5",
+          "L-37"
+        ],
         "dias_semana": [
           "dias_uteis_sabados",
           "domingos_feriados"
@@ -91939,7 +92352,10 @@
         "ativo": true,
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
-        "rotas": [],
+        "rotas": [
+          "C5",
+          "L-37"
+        ],
         "dias_semana": [
           "dias_uteis_sabados",
           "domingos_feriados"
@@ -91974,7 +92390,9 @@
         "ativo": true,
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
-        "rotas": [],
+        "rotas": [
+          "L-37"
+        ],
         "dias_semana": [
           "dias_uteis_sabados",
           "domingos_feriados"
@@ -92009,7 +92427,9 @@
         "ativo": true,
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
-        "rotas": [],
+        "rotas": [
+          "L-37"
+        ],
         "dias_semana": [
           "dias_uteis_sabados",
           "domingos_feriados"
@@ -92044,7 +92464,9 @@
         "ativo": true,
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
-        "rotas": [],
+        "rotas": [
+          "L-37"
+        ],
         "dias_semana": [
           "dias_uteis_sabados",
           "domingos_feriados"
@@ -92116,7 +92538,11 @@
         "ativo": true,
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
-        "rotas": [],
+        "rotas": [
+          "O-83",
+          "L-37",
+          "O-33"
+        ],
         "dias_semana": [
           "domingos_feriados",
           "dias_uteis_sabados"
@@ -92153,7 +92579,11 @@
         "ativo": true,
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
-        "rotas": [],
+        "rotas": [
+          "O-83",
+          "L-37",
+          "O-33"
+        ],
         "dias_semana": [
           "domingos_feriados",
           "dias_uteis_sabados"
@@ -92190,7 +92620,11 @@
         "ativo": true,
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
-        "rotas": [],
+        "rotas": [
+          "O-83",
+          "L-37",
+          "O-33"
+        ],
         "dias_semana": [
           "domingos_feriados",
           "dias_uteis_sabados"
@@ -92227,7 +92661,9 @@
         "ativo": true,
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
-        "rotas": [],
+        "rotas": [
+          "L-37"
+        ],
         "dias_semana": [
           "domingos_feriados",
           "dias_uteis_sabados"
@@ -92264,7 +92700,9 @@
         "ativo": true,
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
-        "rotas": [],
+        "rotas": [
+          "L-37"
+        ],
         "dias_semana": [
           "domingos_feriados",
           "dias_uteis_sabados"
@@ -92379,7 +92817,9 @@
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
         "rotas": [
-          "C5"
+          "C5",
+          "L-37",
+          "O-33"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -92418,7 +92858,9 @@
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
         "rotas": [
-          "C5"
+          "C5",
+          "L-37",
+          "O-33"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -92457,7 +92899,8 @@
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
         "rotas": [
-          "C5"
+          "C5",
+          "O-33"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -92539,7 +92982,8 @@
         "rotas": [
           "C5",
           "L-51",
-          "R17"
+          "R17",
+          "L-37"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -92582,7 +93026,9 @@
         "rotas": [
           "C5",
           "L-51",
-          "R17"
+          "R17",
+          "L-37",
+          "O-33"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -92625,7 +93071,9 @@
         "rotas": [
           "C5",
           "L-51",
-          "R17"
+          "R17",
+          "L-37",
+          "O-33"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -92669,7 +93117,8 @@
           "C8",
           "E14B",
           "E4",
-          "L-51"
+          "L-51",
+          "D8"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -92714,7 +93163,10 @@
           "C8",
           "E14B",
           "E4",
-          "L-51"
+          "L-51",
+          "L-46",
+          "L-37",
+          "O-33A"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -92759,7 +93211,10 @@
           "C8",
           "E14B",
           "E4",
-          "L-51"
+          "L-51",
+          "L-46",
+          "L-37",
+          "O-33A"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -92804,7 +93259,9 @@
           "C8",
           "E14B",
           "E4",
-          "L-51"
+          "L-51",
+          "L-46",
+          "L-37"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -92850,7 +93307,10 @@
           "C8",
           "E14B",
           "E4",
-          "L-51"
+          "L-51",
+          "L-46",
+          "L-37",
+          "O-33A"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -92896,7 +93356,10 @@
           "C8",
           "E14B",
           "E4",
-          "L-51"
+          "L-51",
+          "L-46",
+          "L-37",
+          "O-33A"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -92941,7 +93404,10 @@
           "C8",
           "E14B",
           "E4",
-          "L-51"
+          "L-51",
+          "L-46",
+          "L-37",
+          "O-33A"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -92988,7 +93454,10 @@
           "E14B",
           "E4",
           "L-51",
-          "R13B"
+          "R13B",
+          "R14",
+          "L-37",
+          "O-33A"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -93037,7 +93506,9 @@
           "E14B",
           "E4",
           "L-51",
-          "R13A"
+          "R13A",
+          "L-37",
+          "O-33A"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -93087,7 +93558,10 @@
           "E14B",
           "E4",
           "L-51",
-          "R13A"
+          "R13A",
+          "L-46",
+          "L-37",
+          "O-33A"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -93228,7 +93702,9 @@
           "C3",
           "D9",
           "L-51",
-          "R13A"
+          "R13A",
+          "L-46",
+          "L-37"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -93390,7 +93866,8 @@
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
         "rotas": [
-          "L-51"
+          "L-51",
+          "L-52"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -93502,7 +93979,8 @@
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
         "rotas": [
-          "L-51"
+          "L-51",
+          "O-83"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -93541,7 +94019,8 @@
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
         "rotas": [
-          "L-51"
+          "L-51",
+          "O-83"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -93653,7 +94132,8 @@
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
         "rotas": [
-          "L-51"
+          "L-51",
+          "O-83"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -94639,7 +95119,8 @@
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
         "rotas": [
-          "R1"
+          "R1",
+          "N-75"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -94713,7 +95194,10 @@
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
         "rotas": [
-          "R1"
+          "R1",
+          "C1",
+          "C8",
+          "N-75"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -94787,7 +95271,9 @@
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
         "rotas": [
-          "R1"
+          "R1",
+          "C1",
+          "C8"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -94913,7 +95399,8 @@
           "E4",
           "E5",
           "R10",
-          "R2"
+          "R2",
+          "R9"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -94959,7 +95446,8 @@
           "E3",
           "E4",
           "E5",
-          "R10"
+          "R10",
+          "D6A"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -95005,7 +95493,8 @@
           "E3",
           "E4",
           "E5",
-          "R10"
+          "R10",
+          "D6A"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -95217,7 +95706,8 @@
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
         "rotas": [
-          "R1"
+          "R1",
+          "N-75"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -95254,7 +95744,8 @@
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
         "rotas": [
-          "R1"
+          "R1",
+          "N-75"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -95362,7 +95853,9 @@
         "ativo": true,
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
-        "rotas": [],
+        "rotas": [
+          "O-21"
+        ],
         "dias_semana": [
           "dias_uteis_sabados",
           "domingos_feriados"
@@ -95397,7 +95890,9 @@
         "ativo": true,
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
-        "rotas": [],
+        "rotas": [
+          "O-21"
+        ],
         "dias_semana": [
           "dias_uteis_sabados",
           "domingos_feriados"
@@ -95433,7 +95928,10 @@
         "ativo": true,
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
-        "rotas": [],
+        "rotas": [
+          "C9",
+          "O-21"
+        ],
         "dias_semana": [
           "dias_uteis_sabados",
           "domingos_feriados"
@@ -95469,7 +95967,9 @@
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
         "rotas": [
-          "B16"
+          "B16",
+          "C9",
+          "O-21"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -95506,7 +96006,9 @@
         "ativo": true,
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
-        "rotas": [],
+        "rotas": [
+          "O-21"
+        ],
         "dias_semana": [
           "dias_uteis_sabados",
           "domingos_feriados"
@@ -95542,7 +96044,9 @@
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
         "rotas": [
-          "C4"
+          "C4",
+          "C9",
+          "O-21"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -95582,7 +96086,9 @@
         "sentidos_atendidos": "AUTO",
         "rotas": [
           "B15",
-          "C4"
+          "C4",
+          "C9",
+          "O-21"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -95624,7 +96130,10 @@
         "sentidos_atendidos": "AUTO",
         "rotas": [
           "B15",
-          "C4"
+          "C4",
+          "C9",
+          "O-21",
+          "O-83"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -95667,7 +96176,10 @@
         "sentidos_atendidos": "AUTO",
         "rotas": [
           "B16",
-          "C4"
+          "C4",
+          "C9",
+          "O-21",
+          "O-83"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -95710,7 +96222,9 @@
         "sentidos_atendidos": "AUTO",
         "rotas": [
           "B16",
-          "C4"
+          "C4",
+          "O-21",
+          "O-83"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -95752,7 +96266,9 @@
         "sentidos_atendidos": "AUTO",
         "rotas": [
           "B16",
-          "C4"
+          "C4",
+          "O-21",
+          "O-83"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -95794,7 +96310,9 @@
         "sentidos_atendidos": "AUTO",
         "rotas": [
           "B16",
-          "C4"
+          "C4",
+          "O-21",
+          "O-83"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -95836,7 +96354,9 @@
         "sentidos_atendidos": "AUTO",
         "rotas": [
           "B16",
-          "C4"
+          "C4",
+          "O-21",
+          "O-83"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -95880,7 +96400,9 @@
         "rotas": [
           "B15",
           "B16",
-          "C4"
+          "C4",
+          "O-21",
+          "O-83"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -95924,7 +96446,9 @@
         "rotas": [
           "B15",
           "B16",
-          "C4"
+          "C4",
+          "O-21",
+          "O-83"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -95967,7 +96491,12 @@
         "sentidos_atendidos": "AUTO",
         "rotas": [
           "B15",
-          "B16"
+          "B16",
+          "C9",
+          "O-21",
+          "O-41A",
+          "O-83",
+          "O-38"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -96010,7 +96539,9 @@
         "rotas": [
           "C4",
           "D6A",
-          "D6B"
+          "D6B",
+          "C9",
+          "O-21"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -96052,7 +96583,9 @@
         "rotas": [
           "C4",
           "D6A",
-          "D6B"
+          "D6B",
+          "C9",
+          "O-21"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -96094,7 +96627,9 @@
         "rotas": [
           "C4",
           "D6A",
-          "D6B"
+          "D6B",
+          "C9",
+          "O-21"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -96136,7 +96671,10 @@
         "rotas": [
           "C4",
           "D6A",
-          "D6B"
+          "D6B",
+          "D3",
+          "C9",
+          "O-21"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -96179,7 +96717,9 @@
         "rotas": [
           "C4",
           "D6A",
-          "D6B"
+          "D6B",
+          "C9",
+          "O-21"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -96222,7 +96762,9 @@
           "C4",
           "D4",
           "D6A",
-          "D6B"
+          "D6B",
+          "C9",
+          "O-21"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -96264,7 +96806,9 @@
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
         "rotas": [
-          "C4"
+          "C4",
+          "C9",
+          "O-21"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -96305,7 +96849,8 @@
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
         "rotas": [
-          "C4"
+          "C4",
+          "O-21"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -96355,7 +96900,12 @@
           "N-70",
           "O-38",
           "O-59",
-          "R14"
+          "R14",
+          "E7",
+          "N-27",
+          "N-75",
+          "O-21",
+          "L-54"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -96448,7 +96998,12 @@
         "sentidos_atendidos": "AUTO",
         "rotas": [
           "C2",
-          "R14"
+          "R14",
+          "C1",
+          "N-27",
+          "C4",
+          "C6",
+          "O-21"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -97169,7 +97724,8 @@
         "sentidos_atendidos": "AUTO",
         "rotas": [
           "C3",
-          "D9"
+          "D9",
+          "C8"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -97283,7 +97839,9 @@
           "C2",
           "C4",
           "C6",
-          "R14"
+          "R14",
+          "N-27",
+          "O-21"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -97375,7 +97933,9 @@
           "C2",
           "C4",
           "C6",
-          "R14"
+          "R14",
+          "N-27",
+          "O-21"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -97417,7 +97977,8 @@
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
         "rotas": [
-          "R14"
+          "R14",
+          "O-21"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -97530,7 +98091,9 @@
         "ativo": true,
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
-        "rotas": [],
+        "rotas": [
+          "O-21"
+        ],
         "dias_semana": [
           "domingos_feriados",
           "dias_uteis_sabados"
@@ -97565,7 +98128,9 @@
         "ativo": true,
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
-        "rotas": [],
+        "rotas": [
+          "O-21"
+        ],
         "dias_semana": [
           "domingos_feriados",
           "dias_uteis_sabados"
@@ -97600,7 +98165,9 @@
         "ativo": true,
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
-        "rotas": [],
+        "rotas": [
+          "O-21"
+        ],
         "dias_semana": [
           "domingos_feriados",
           "dias_uteis_sabados"
@@ -97636,7 +98203,10 @@
         "ativo": true,
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
-        "rotas": [],
+        "rotas": [
+          "C9",
+          "O-21"
+        ],
         "dias_semana": [
           "dias_uteis_sabados",
           "domingos_feriados"
@@ -97675,7 +98245,10 @@
         "sentidos_atendidos": "AUTO",
         "rotas": [
           "D6A",
-          "D6B"
+          "D6B",
+          "D4",
+          "C9",
+          "O-21"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -97717,7 +98290,9 @@
         "sentidos_atendidos": "AUTO",
         "rotas": [
           "D6A",
-          "D6B"
+          "D6B",
+          "C9",
+          "O-21"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -97758,7 +98333,9 @@
         "sentidos_atendidos": "AUTO",
         "rotas": [
           "D6A",
-          "D6B"
+          "D6B",
+          "C9",
+          "O-21"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -97948,7 +98525,10 @@
         "sentidos_atendidos": "AUTO",
         "rotas": [
           "B15",
-          "B16"
+          "B16",
+          "C9",
+          "O-21",
+          "O-83"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -97992,7 +98572,8 @@
         "sentidos_atendidos": "AUTO",
         "rotas": [
           "B15",
-          "B16"
+          "B16",
+          "C9"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -98035,7 +98616,10 @@
         "sentidos_atendidos": "AUTO",
         "rotas": [
           "B15",
-          "B16"
+          "B16",
+          "C9",
+          "O-21",
+          "O-83"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -98077,7 +98661,8 @@
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
         "rotas": [
-          "B16"
+          "B16",
+          "C9"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -98119,7 +98704,8 @@
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
         "rotas": [
-          "B16"
+          "B16",
+          "C9"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -98160,7 +98746,8 @@
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
         "rotas": [
-          "B16"
+          "B16",
+          "C9"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -98201,7 +98788,8 @@
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
         "rotas": [
-          "B16"
+          "B16",
+          "C9"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -98244,7 +98832,10 @@
         "sentidos_atendidos": "AUTO",
         "rotas": [
           "B16",
-          "C4"
+          "C4",
+          "C9",
+          "O-21",
+          "O-83"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -98287,7 +98878,9 @@
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
         "rotas": [
-          "B15"
+          "B15",
+          "C9",
+          "O-21"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -98325,7 +98918,10 @@
         "ativo": true,
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
-        "rotas": [],
+        "rotas": [
+          "C9",
+          "O-21"
+        ],
         "dias_semana": [
           "dias_uteis_sabados",
           "domingos_feriados"
@@ -98395,7 +98991,10 @@
         "ativo": true,
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
-        "rotas": [],
+        "rotas": [
+          "C9",
+          "O-21"
+        ],
         "dias_semana": [
           "dias_uteis_sabados",
           "domingos_feriados"
@@ -98432,7 +99031,9 @@
         "sentidos_atendidos": "AUTO",
         "rotas": [
           "B16",
-          "C4"
+          "C4",
+          "C9",
+          "O-21"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -98473,7 +99074,9 @@
         "sentidos_atendidos": "AUTO",
         "rotas": [
           "B16",
-          "C4"
+          "C4",
+          "C9",
+          "O-21"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -98512,7 +99115,9 @@
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
         "rotas": [
-          "C4"
+          "C4",
+          "C9",
+          "O-21"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -98553,7 +99158,9 @@
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
         "rotas": [
-          "C4"
+          "C4",
+          "C9",
+          "O-21"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -98716,7 +99323,8 @@
         "sentidos_atendidos": "AUTO",
         "rotas": [
           "B15",
-          "C4"
+          "C4",
+          "O-83"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -98757,7 +99365,8 @@
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
         "rotas": [
-          "O-38"
+          "O-38",
+          "O-33A"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -99601,7 +100210,8 @@
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
         "rotas": [
-          "C5"
+          "C5",
+          "O-33"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -100054,7 +100664,8 @@
           "N-07",
           "N-72",
           "N-77",
-          "R15"
+          "R15",
+          "N-60"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -100609,7 +101220,8 @@
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
         "rotas": [
-          "E14A"
+          "E14A",
+          "O-33A"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -100954,7 +101566,8 @@
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
         "rotas": [
-          "O-38"
+          "O-38",
+          "O-33"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -101110,7 +101723,8 @@
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
         "rotas": [
-          "O-38"
+          "O-38",
+          "O-33"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -101147,7 +101761,8 @@
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
         "rotas": [
-          "O-38"
+          "O-38",
+          "O-33"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -101408,7 +102023,8 @@
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
         "rotas": [
-          "O-38"
+          "O-38",
+          "D3"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -101484,7 +102100,8 @@
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
         "rotas": [
-          "O-38"
+          "O-38",
+          "D4"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -101522,7 +102139,8 @@
         "sentidos_atendidos": "AUTO",
         "rotas": [
           "C6",
-          "O-38"
+          "O-38",
+          "D4"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -101646,7 +102264,10 @@
           "N-15",
           "N-70",
           "O-38",
-          "O-59"
+          "O-59",
+          "E7",
+          "N-75",
+          "L-54"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -102195,7 +102816,8 @@
         "sentidos_atendidos": "AUTO",
         "rotas": [
           "D9",
-          "R19A"
+          "R19A",
+          "R19B"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -102349,7 +102971,8 @@
         "sentidos_atendidos": "AUTO",
         "rotas": [
           "D9",
-          "R19A"
+          "R19A",
+          "R19B"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -102448,7 +103071,11 @@
           "C8",
           "E6",
           "R19A",
-          "R19B"
+          "R19B",
+          "C9",
+          "L-46",
+          "O-83",
+          "L-54"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -102500,7 +103127,11 @@
           "C8",
           "E6",
           "R19A",
-          "R19B"
+          "R19B",
+          "C9",
+          "L-46",
+          "O-83",
+          "L-54"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -102552,7 +103183,11 @@
           "C8",
           "E6",
           "R19A",
-          "R19B"
+          "R19B",
+          "C9",
+          "L-46",
+          "O-83",
+          "L-54"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -102654,7 +103289,11 @@
           "C8",
           "E6",
           "R19A",
-          "R19B"
+          "R19B",
+          "C9",
+          "L-46",
+          "O-83",
+          "L-54"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -102707,7 +103346,11 @@
           "C8",
           "E6",
           "R19A",
-          "R19B"
+          "R19B",
+          "C9",
+          "L-46",
+          "O-83",
+          "L-54"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -102760,7 +103403,11 @@
           "C8",
           "E6",
           "R19A",
-          "R19B"
+          "R19B",
+          "C9",
+          "L-46",
+          "O-83",
+          "L-54"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -102812,7 +103459,11 @@
           "C8",
           "E6",
           "R19A",
-          "R19B"
+          "R19B",
+          "C9",
+          "L-46",
+          "O-83",
+          "L-54"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -102863,7 +103514,11 @@
           "C8",
           "E6",
           "R19A",
-          "R19B"
+          "R19B",
+          "C9",
+          "L-46",
+          "O-83",
+          "L-54"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -102915,7 +103570,11 @@
           "C8",
           "E6",
           "R19A",
-          "R19B"
+          "R19B",
+          "C9",
+          "L-46",
+          "O-83",
+          "L-54"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -103332,7 +103991,8 @@
         "sentidos_atendidos": "AUTO",
         "rotas": [
           "C6",
-          "L-52"
+          "L-52",
+          "L-54"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -103409,7 +104069,8 @@
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
         "rotas": [
-          "L-52"
+          "L-52",
+          "L-54"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -103447,7 +104108,10 @@
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
         "rotas": [
-          "B15"
+          "B15",
+          "C9",
+          "O-21",
+          "O-83"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -103484,7 +104148,8 @@
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
         "rotas": [
-          "B15"
+          "B15",
+          "O-83"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -103520,7 +104185,9 @@
         "ativo": true,
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
-        "rotas": [],
+        "rotas": [
+          "O-83"
+        ],
         "dias_semana": [
           "domingos_feriados",
           "dias_uteis_sabados"
@@ -103555,7 +104222,9 @@
         "ativo": true,
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
-        "rotas": [],
+        "rotas": [
+          "O-83"
+        ],
         "dias_semana": [
           "domingos_feriados",
           "dias_uteis_sabados"
@@ -103590,7 +104259,9 @@
         "ativo": true,
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
-        "rotas": [],
+        "rotas": [
+          "O-83"
+        ],
         "dias_semana": [
           "domingos_feriados",
           "dias_uteis_sabados"
@@ -103625,7 +104296,9 @@
         "ativo": true,
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
-        "rotas": [],
+        "rotas": [
+          "O-83"
+        ],
         "dias_semana": [
           "domingos_feriados",
           "dias_uteis_sabados"
@@ -103660,7 +104333,9 @@
         "ativo": true,
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
-        "rotas": [],
+        "rotas": [
+          "O-83"
+        ],
         "dias_semana": [
           "domingos_feriados",
           "dias_uteis_sabados"
@@ -103697,7 +104372,8 @@
         "sentidos_atendidos": "AUTO",
         "rotas": [
           "C10",
-          "L-52"
+          "L-52",
+          "O-83"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -103736,7 +104412,8 @@
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
         "rotas": [
-          "R17"
+          "R17",
+          "O-83"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -103775,7 +104452,8 @@
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
         "rotas": [
-          "R17"
+          "R17",
+          "O-83"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -104180,7 +104858,9 @@
         "ativo": true,
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
-        "rotas": [],
+        "rotas": [
+          "O-83"
+        ],
         "dias_semana": [
           "domingos_feriados",
           "dias_uteis_sabados"
@@ -104218,7 +104898,8 @@
         "sentidos_atendidos": "AUTO",
         "rotas": [
           "B15",
-          "C4"
+          "C4",
+          "C9"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -104257,7 +104938,9 @@
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
         "rotas": [
-          "B15"
+          "B15",
+          "C9",
+          "O-83"
         ],
         "dias_semana": [
           "domingos_feriados",
@@ -104293,9 +104976,12 @@
         "ativo": true,
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
-        "rotas": [],
+        "rotas": [
+          "O-83"
+        ],
         "dias_semana": [
-          "dias_uteis_sabados"
+          "dias_uteis_sabados",
+          "domingos_feriados"
         ],
         "dia_rotulo": "",
         "integracoes_descricao": [],
@@ -104328,9 +105014,12 @@
         "ativo": true,
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
-        "rotas": [],
+        "rotas": [
+          "O-83"
+        ],
         "dias_semana": [
-          "dias_uteis_sabados"
+          "dias_uteis_sabados",
+          "domingos_feriados"
         ],
         "dia_rotulo": "",
         "integracoes_descricao": [],
@@ -104435,9 +105124,13 @@
         "ativo": true,
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
-        "rotas": [],
+        "rotas": [
+          "O-33A",
+          "587"
+        ],
         "dias_semana": [
-          "dias_uteis_sabados"
+          "dias_uteis_sabados",
+          "domingos_feriados"
         ],
         "dia_rotulo": "",
         "integracoes_descricao": [],
@@ -104469,9 +105162,13 @@
         "ativo": true,
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
-        "rotas": [],
+        "rotas": [
+          "O-33A",
+          "587"
+        ],
         "dias_semana": [
-          "dias_uteis_sabados"
+          "dias_uteis_sabados",
+          "domingos_feriados"
         ],
         "dia_rotulo": "",
         "integracoes_descricao": [],
@@ -104503,9 +105200,12 @@
         "ativo": true,
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
-        "rotas": [],
+        "rotas": [
+          "O-33A"
+        ],
         "dias_semana": [
-          "dias_uteis_sabados"
+          "dias_uteis_sabados",
+          "domingos_feriados"
         ],
         "dia_rotulo": "",
         "integracoes_descricao": [],
@@ -104537,9 +105237,12 @@
         "ativo": true,
         "acessivel": "sim",
         "sentidos_atendidos": "AUTO",
-        "rotas": [],
+        "rotas": [
+          "O-33A"
+        ],
         "dias_semana": [
-          "dias_uteis_sabados"
+          "dias_uteis_sabados",
+          "domingos_feriados"
         ],
         "dia_rotulo": "",
         "integracoes_descricao": [],
@@ -104813,7 +105516,8 @@
           "O-59"
         ],
         "dias_semana": [
-          "dias_uteis_sabados"
+          "dias_uteis_sabados",
+          "domingos_feriados"
         ],
         "dia_rotulo": "",
         "integracoes_descricao": [],
@@ -104850,7 +105554,8 @@
           "O-59"
         ],
         "dias_semana": [
-          "dias_uteis_sabados"
+          "dias_uteis_sabados",
+          "domingos_feriados"
         ],
         "dia_rotulo": "",
         "integracoes_descricao": [],
@@ -104989,7 +105694,8 @@
           "N-02",
           "E7",
           "N-15",
-          "E6"
+          "E6",
+          "N-60"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -105222,7 +105928,8 @@
           "E7",
           "N-15",
           "N-27",
-          "E6"
+          "E6",
+          "N-60"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -105255,7 +105962,8 @@
           "N-02",
           "E7",
           "N-15",
-          "E6"
+          "E6",
+          "N-60"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -105430,10 +106138,17 @@
         "rotas": [
           "NOVA",
           "N-02",
-          "N-15"
+          "N-15",
+          "E5",
+          "R1",
+          "E3",
+          "E4",
+          "C1",
+          "N-60"
         ],
         "dias_semana": [
-          "dias_uteis_sabados"
+          "dias_uteis_sabados",
+          "domingos_feriados"
         ],
         "dia_rotulo": "Dias úteis e sábados",
         "sentidos_atendidos": "ambos",
@@ -105460,10 +106175,17 @@
         "rotas": [
           "NOVA",
           "N-02",
-          "N-15"
+          "N-15",
+          "E5",
+          "R1",
+          "E3",
+          "E4",
+          "C1",
+          "N-60"
         ],
         "dias_semana": [
-          "dias_uteis_sabados"
+          "dias_uteis_sabados",
+          "domingos_feriados"
         ],
         "dia_rotulo": "Dias úteis e sábados",
         "sentidos_atendidos": "ambos",
@@ -105636,10 +106358,13 @@
         "rotas": [
           "NOVA",
           "N-02",
-          "N-15"
+          "N-15",
+          "N-60",
+          "N-84"
         ],
         "dias_semana": [
-          "dias_uteis_sabados"
+          "dias_uteis_sabados",
+          "domingos_feriados"
         ],
         "dia_rotulo": "Dias úteis e sábados",
         "sentidos_atendidos": "ambos",
@@ -105927,7 +106652,10 @@
         "rotas": [
           "NOVA",
           "N-02",
-          "E6"
+          "E6",
+          "N-07",
+          "N-60",
+          "N-77"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -106348,7 +107076,15 @@
           "E7",
           "N-15",
           "N-27",
-          "E6"
+          "E6",
+          "D6B",
+          "C2",
+          "N-05",
+          "N-07",
+          "N-60",
+          "N-70",
+          "N-72",
+          "N-77"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -106507,7 +107243,13 @@
           "E7",
           "N-15",
           "N-27",
-          "E6"
+          "E6",
+          "N-05",
+          "N-07",
+          "N-60",
+          "N-70",
+          "N-72",
+          "N-77"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -107037,7 +107779,13 @@
           "E7",
           "N-15",
           "N-27",
-          "E6"
+          "E6",
+          "N-05",
+          "N-07",
+          "N-60",
+          "N-70",
+          "N-72",
+          "N-77"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -107387,10 +108135,12 @@
         "tipo": "parada",
         "acessivel": "sim",
         "rotas": [
-          "NOVA"
+          "NOVA",
+          "R2"
         ],
         "dias_semana": [
-          "dias_uteis_sabados"
+          "dias_uteis_sabados",
+          "domingos_feriados"
         ],
         "dia_rotulo": "Dias úteis e sábados",
         "sentidos_atendidos": "ambos",
@@ -107415,10 +108165,12 @@
         "tipo": "parada",
         "acessivel": "sim",
         "rotas": [
-          "NOVA"
+          "NOVA",
+          "R2"
         ],
         "dias_semana": [
-          "dias_uteis_sabados"
+          "dias_uteis_sabados",
+          "domingos_feriados"
         ],
         "dia_rotulo": "Dias úteis e sábados",
         "sentidos_atendidos": "ambos",
@@ -107443,10 +108195,12 @@
         "tipo": "parada",
         "acessivel": "sim",
         "rotas": [
-          "NOVA"
+          "NOVA",
+          "R2"
         ],
         "dias_semana": [
-          "dias_uteis_sabados"
+          "dias_uteis_sabados",
+          "domingos_feriados"
         ],
         "dia_rotulo": "Dias úteis e sábados",
         "sentidos_atendidos": "ambos",
@@ -107471,10 +108225,12 @@
         "tipo": "parada",
         "acessivel": "sim",
         "rotas": [
-          "NOVA"
+          "NOVA",
+          "R2"
         ],
         "dias_semana": [
-          "dias_uteis_sabados"
+          "dias_uteis_sabados",
+          "domingos_feriados"
         ],
         "dia_rotulo": "Dias úteis e sábados",
         "sentidos_atendidos": "ambos",
@@ -108253,7 +109009,8 @@
         "acessivel": "sim",
         "sentidos_atendidos": "IDA",
         "rotas": [
-          "B9"
+          "B9",
+          "C2"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -108418,7 +109175,13 @@
           "E7",
           "N-15",
           "N-27",
-          "E6"
+          "E6",
+          "N-05",
+          "N-07",
+          "N-60",
+          "N-70",
+          "N-72",
+          "N-77"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -109259,10 +110022,12 @@
         "acessivel": "sim",
         "sentidos_atendidos": "VOLTA",
         "rotas": [
-          "N-27"
+          "N-27",
+          "C2"
         ],
         "dias_semana": [
-          "dias_uteis_sabados"
+          "dias_uteis_sabados",
+          "domingos_feriados"
         ],
         "dia_rotulo": "Dias úteis e sábados",
         "integracoes_descricao": []
@@ -110480,7 +111245,9 @@
         "ativo": true,
         "acessivel": "sim",
         "sentidos_atendidos": "IDA",
-        "rotas": [],
+        "rotas": [
+          "C8"
+        ],
         "dias_semana": [
           "dias_uteis_sabados",
           "domingos_feriados"
@@ -110770,7 +111537,9 @@
         "ativo": true,
         "acessivel": "sim",
         "sentidos_atendidos": "VOLTA",
-        "rotas": [],
+        "rotas": [
+          "R13A"
+        ],
         "dias_semana": [
           "dias_uteis_sabados",
           "domingos_feriados"
@@ -110803,7 +111572,8 @@
           "O-33",
           "L-37",
           "N-75",
-          "L-46"
+          "L-46",
+          "L-51"
         ],
         "dias_semana": [
           "dias_uteis_sabados",
@@ -111693,7 +112463,8 @@
           "O-38"
         ],
         "dias_semana": [
-          "dias_uteis_sabados"
+          "dias_uteis_sabados",
+          "domingos_feriados"
         ],
         "dia_rotulo": "Dias úteis e sábados",
         "integracoes_descricao": []

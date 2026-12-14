@@ -2956,7 +2956,14 @@ window.BuzuDados = (function () {
       const projIda = projetarNoRamo(latP, lngP, coordsLimpas, acum, 0, meioIdx);
       const projVolta = projetarNoRamo(latP, lngP, coordsLimpas, acum, meioIdx, coordsLimpas.length - 1);
 
-      const sAtend = String(p.sentidos_atendidos || 'AMBOS').toUpperCase();
+      let sAtend = String(p.sentidos_atendidos || 'AMBOS').toUpperCase();
+      // "Detectar sozinho" (AUTO, como as paradas dos dados abertos): vale o lado do traçado mais perto;
+      // se a ida e a volta passam praticamente no mesmo lugar, a parada atende as duas
+      if (sAtend === 'AUTO') {
+        const dI = projIda ? projIda.distanciaMetros : Infinity;
+        const dV = projVolta ? projVolta.distanciaMetros : Infinity;
+        sAtend = dI <= 40 && dV <= 40 && Math.abs(dI - dV) < 12 ? 'AMBOS' : dI <= dV ? 'IDA' : 'VOLTA';
+      }
       let ligou = false;
 
       if (projIda && projIda.distanciaMetros <= 40 && (sAtend === 'IDA' || sAtend === 'AMBOS')) {
