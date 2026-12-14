@@ -380,6 +380,7 @@ function criarBanco() {
         'admin/atendimento.json': path.join(PASTA_ADMIN, 'atendimento.json'),
         'admin/atendimento-config.json': path.join(PASTA_ADMIN, 'atendimento-config.json'),
         'admin/app-inscricoes.json': path.join(PASTA_ADMIN, 'app-inscricoes.json'),
+        'admin/site-config.json': path.join(PASTA_ADMIN, 'site-config.json'),
         'admin/estatisticas.json': path.join(PASTA_ADMIN, 'estatisticas.json'),
         'admin/acessos.jsonl': path.join(PASTA_ADMIN, 'acessos.jsonl'),
         'dados/auditoria-admin.jsonl': ARQ_AUDITORIA

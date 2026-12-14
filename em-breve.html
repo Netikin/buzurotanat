@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://rotasnatal.com.br/">
+  <title>BuzuRota Natal — Em breve</title>
+  <meta name="description" content="Natal vai mudar de rota. A nova rede de ônibus explicada de um jeito simples. Em breve.">
+  <meta name="theme-color" content="#071629">
+  <meta property="og:title" content="BuzuRota Natal — Em breve">
+  <meta property="og:description" content="Natal vai mudar de rota. A nova rede de ônibus explicada de um jeito simples.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rotasnatal.com.br/">
+  <meta property="og:site_name" content="BuzuRota Natal">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://rotasnatal.com.br/img/icone-512.png">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900;1000&family=Archivo+Narrow:wght@700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --noite: #071629;
+      --marca: #12355B;
+      --sol: #FFC94A;
+      --sol-2: #FF9F1C;
+      --coral: #FF5A6E;
+      --menta: #2DD4A7;
+      --ciano: #4FC3F7;
+      --sub: #C4D6EC;
+      --apagado: #8BA6C6;
+      --vidro: rgba(255, 255, 255, .06);
+      --vidro-borda: rgba(255, 255, 255, .12);
+      --fonte: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --raio: 24px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body { margin: 0; }
+    body { font-family: var(--fonte); color: #fff; background: var(--noite); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    .pular { position: absolute; left: -9999px; }
+    .pular:focus { left: 16px; top: 16px; z-index: 50; background: var(--sol); color: var(--noite); padding: 10px 14px; border-radius: 10px; font-weight: 900; }
+    .so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    /* ===================== ABERTURA ===================== */
+    .abertura {
+      position: relative; min-height: 100vh; min-height: 100svh;
+      display: flex; flex-direction: column; isolation: isolate; overflow: hidden;
+      background:
+        radial-gradient(90% 70% at 50% 110%, rgba(255, 159, 28, .28) 0%, transparent 60%),
+        radial-gradient(70% 60% at 50% -10%, #17437A 0%, transparent 70%),
+        var(--noite);
+    }
+    .aurora { position: absolute; inset: -20%; z-index: -3; filter: blur(70px); opacity: .55; }
+    .aurora span { position: absolute; border-radius: 50%; mix-blend-mode: screen; animation: flutuar 18s ease-in-out infinite alternate; }
+    .aurora span:nth-child(1) { width: 46vmax; height: 46vmax; left: 0; top: 10%; background: #1E5FAF; }
+    .aurora span:nth-child(2) { width: 34vmax; height: 34vmax; right: 5%; top: 0; background: #7C3AED; opacity: .55; animation-duration: 23s; }
+    .aurora span:nth-child(3) { width: 30vmax; height: 30vmax; left: 35%; bottom: 0; background: var(--sol-2); opacity: .45; animation-duration: 27s; }
+    @keyframes flutuar {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(6vmax, -4vmax) scale(1.12); }
+      100% { transform: translate(-5vmax, 3vmax) scale(.95); }
+    }
+    .malha { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; }
+    .malha .rua { stroke: rgba(255, 255, 255, .055); stroke-width: 1.4; fill: none; }
+    .malha .rota { fill: none; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 14 18; animation: correr 3.2s linear infinite; filter: drop-shadow(0 0 6px currentColor); }
+    .malha .rota--a { stroke: var(--sol); color: var(--sol); }
+    .malha .rota--b { stroke: var(--coral); color: var(--coral); animation-duration: 4.4s; }
+    .malha .rota--c { stroke: var(--ciano); color: var(--ciano); animation-duration: 3.8s; }
+    .malha .rota--d { stroke: var(--menta); color: var(--menta); animation-duration: 5s; }
+    .malha .pto { fill: var(--noite); stroke: #fff; stroke-width: 2.4; }
+    .malha .pto--pulso { fill: none; animation: pulso 2.6s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+    @keyframes correr { to { stroke-dashoffset: -64; } }
+    @keyframes pulso { 0% { stroke-opacity: 1; transform: scale(1); } 80%, 100% { stroke-opacity: 0; transform: scale(2.6); } }
+    .vinheta { position: absolute; inset: 0; z-index: -1; background: radial-gradient(75% 65% at 50% 45%, rgba(7, 22, 41, .35) 0%, rgba(7, 22, 41, .88) 78%); }
+    .grao { position: absolute; inset: 0; z-index: -1; opacity: .08; pointer-events: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+    .topo { width: 100%; max-width: 1180px; margin: 0 auto; padding: 22px 24px 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .marca { display: inline-flex; align-items: center; gap: 9px; }
+    .marca__placa { font-family: "Archivo Narrow", "Arial Narrow", sans-serif; font-weight: 700; font-size: 21px; letter-spacing: .05em; color: var(--sol); background: #06101E; border: 2px solid #2C5B92; border-radius: 10px; padding: 2px 11px; box-shadow: 0 0 0 4px rgba(44, 91, 146, .18), 0 0 22px rgba(255, 201, 74, .18); }
+    .marca__nome { font-weight: 1000; font-size: 23px; letter-spacing: -.01em; }
+    .topo__link { font-weight: 800; font-size: 14px; text-decoration: none; color: var(--sub); padding: 9px 14px; border-radius: 999px; border: 1px solid var(--vidro-borda); background: var(--vidro); backdrop-filter: blur(8px); transition: color .2s, border-color .2s; }
+    .topo__link:hover { color: #fff; border-color: rgba(255, 201, 74, .6); }
+
+    .heroi { flex: 1; width: 100%; max-width: 1180px; margin: 0 auto; padding: 20px 24px 40px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+
+    /* selo acima do título */
+    .selo { display: inline-flex; align-items: center; gap: 12px; padding: 8px 16px 8px 14px; border-radius: 999px; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .14); backdrop-filter: blur(10px); font-size: 14px; font-weight: 900; letter-spacing: .06em; text-transform: uppercase; color: var(--sub); }
+    .selo__ponto { position: relative; width: 10px; height: 10px; border-radius: 50%; background: var(--sol); box-shadow: 0 0 12px var(--sol); }
+    .selo__ponto { flex: none; }
+    .selo__ponto::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--sol); animation: brilho-ponto 2s ease-out infinite; }
+    @keyframes brilho-ponto { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(2); } }
+
+    .titulo { margin: 30px 0 0; font-weight: 1000; font-size: clamp(84px, 25vw, 210px); line-height: .86; letter-spacing: -.045em; text-transform: uppercase; }
+    .titulo span { display: block; }
+    .titulo__em { color: #fff; text-shadow: 0 6px 0 #0B2A4D, 0 14px 40px rgba(0, 0, 0, .45); }
+    .titulo__breve {
+      background: linear-gradient(180deg, #FFE29A 0%, var(--sol) 38%, var(--sol-2) 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      filter: drop-shadow(0 6px 0 #7A3E00) drop-shadow(0 18px 40px rgba(255, 159, 28, .35));
+      padding-bottom: .04em;
+    }
+    .frase { margin: 26px 0 0; font-size: clamp(27px, 4.6vw, 46px); font-weight: 900; line-height: 1.08; letter-spacing: -.02em; }
+    .frase em { font-style: normal; position: relative; z-index: 0; white-space: nowrap; }
+    .frase em::after { content: ""; position: absolute; left: -2%; right: -2%; bottom: .04em; height: .22em; border-radius: 6px; background: linear-gradient(90deg, var(--coral), var(--sol)); z-index: -1; opacity: .9; }
+    .subfrase { margin: 16px auto 0; max-width: 640px; font-size: clamp(16px, 2.3vw, 19.5px); line-height: 1.55; color: var(--sub); font-weight: 700; }
+    .subfrase strong { color: #fff; }
+    .acoes { margin-top: 30px; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+    .botao { display: inline-flex; align-items: center; gap: 10px; padding: 15px 24px; border-radius: 999px; font-weight: 900; font-size: 16.5px; text-decoration: none; transition: transform .2s ease, box-shadow .2s ease, background .2s; }
+    .botao svg { width: 20px; height: 20px; flex: none; }
+    .botao--sol { background: linear-gradient(180deg, #FFD66B, var(--sol-2)); color: #1A1300; box-shadow: 0 8px 0 #A85F00, 0 18px 40px rgba(255, 159, 28, .35); }
+    .botao--sol:hover { transform: translateY(-2px); box-shadow: 0 10px 0 #A85F00, 0 22px 46px rgba(255, 159, 28, .45); }
+    .botao--sol:active { transform: translateY(5px); box-shadow: 0 3px 0 #A85F00, 0 10px 24px rgba(255, 159, 28, .3); }
+    .botao--vidro { background: var(--vidro); border: 1px solid var(--vidro-borda); color: #fff; backdrop-filter: blur(8px); }
+    .botao--vidro:hover { background: rgba(255, 255, 255, .12); transform: translateY(-2px); }
+    a:focus-visible { outline: 3px solid var(--sol); outline-offset: 3px; }
+
+    .rolar-dica { margin: 36px auto 0; display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--apagado); font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; }
+    .rolar-dica i { width: 26px; height: 42px; border: 2px solid currentColor; border-radius: 14px; position: relative; }
+    .rolar-dica i::after { content: ""; position: absolute; left: 50%; top: 8px; width: 4px; height: 8px; margin-left: -2px; border-radius: 2px; background: var(--sol); animation: rodinha 1.8s ease-in-out infinite; }
+    @keyframes rodinha { 0% { opacity: 0; transform: translateY(0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(14px); } }
+
+    /* ===================== SEÇÕES ===================== */
+    .secao { position: relative; padding: 96px 24px; }
+    .secao__miolo { max-width: 1120px; margin: 0 auto; }
+    .chamada { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 900; letter-spacing: .16em; text-transform: uppercase; color: var(--sol); }
+    .chamada::before { content: ""; width: 26px; height: 3px; border-radius: 2px; background: currentColor; }
+    .secao h2 { margin: 14px 0 0; font-size: clamp(34px, 5.6vw, 60px); line-height: 1.02; font-weight: 1000; letter-spacing: -.035em; }
+    .secao h2 span { color: var(--sol); }
+    .secao__intro { margin: 18px 0 0; max-width: 690px; font-size: clamp(16px, 2.1vw, 19px); line-height: 1.6; color: var(--sub); font-weight: 700; }
+    .secao__intro strong { color: #fff; }
+    .secao--rede { background: linear-gradient(180deg, var(--noite) 0%, #0A1D36 100%); }
+
+    .numeros { margin-top: 48px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .numero { position: relative; overflow: hidden; padding: 26px 22px 24px; border-radius: var(--raio); background: linear-gradient(160deg, rgba(255, 255, 255, .09), rgba(255, 255, 255, .025)); border: 1px solid var(--vidro-borda); }
+    .numero::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--cor); }
+    .numero__rotulo { font-size: 13px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; color: var(--apagado); }
+    .numero__antes { margin-top: 14px; font-size: 15px; font-weight: 800; color: var(--apagado); }
+    .numero__antes s { text-decoration-thickness: 2px; text-decoration-color: var(--coral); }
+    .numero__valor { margin-top: 2px; font-size: clamp(48px, 6vw, 66px); line-height: 1; font-weight: 1000; letter-spacing: -.04em; color: var(--cor); font-variant-numeric: tabular-nums; }
+    .numero__valor small { font-size: .4em; letter-spacing: 0; margin-left: 4px; color: #fff; }
+    .numero__texto { margin-top: 10px; font-size: 14.5px; line-height: 1.45; font-weight: 700; color: var(--sub); }
+
+    .como { margin-top: 64px; display: grid; grid-template-columns: 1.15fr .85fr; gap: 28px; align-items: center; }
+    .diagrama { margin: 0; border-radius: var(--raio); background: #06142A; border: 1px solid var(--vidro-borda); padding: 8px; box-shadow: 0 30px 70px rgba(0, 0, 0, .35); }
+    .diagrama svg { display: block; width: 100%; height: auto; }
+    .diagrama .t { font-family: var(--fonte); font-weight: 900; }
+    .diagrama__legenda { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; padding: 10px 12px 12px; font-size: 14.5px; font-weight: 800; color: var(--sub); }
+    .diagrama__legenda strong { color: var(--sol); }
+    .viajante { offset-path: path("M70 250 C 120 250, 150 205, 210 190 L 330 190 C 420 190, 470 120, 560 110 L 640 110"); offset-rotate: 0deg; animation: viajar 7s ease-in-out infinite; }
+    @keyframes viajar { 0%, 8% { offset-distance: 0%; } 40%, 54% { offset-distance: 44%; } 90%, 100% { offset-distance: 100%; } }
+    .moeda { animation: moeda 7s ease-in-out infinite; }
+    @keyframes moeda { 0%, 38% { opacity: 0; } 44%, 58% { opacity: 1; } 66%, 100% { opacity: 0; } }
+    .passos { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; counter-reset: passo; }
+    .passos li { counter-increment: passo; display: grid; grid-template-columns: 48px 1fr; gap: 14px; align-items: start; padding: 18px; border-radius: 18px; background: var(--vidro); border: 1px solid var(--vidro-borda); }
+    .passos li::before { content: counter(passo); display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; font-weight: 1000; font-size: 22px; color: var(--noite); background: var(--cor); }
+    .passos strong { display: block; font-size: 18px; font-weight: 900; }
+    .passos span { display: block; margin-top: 4px; font-size: 15px; line-height: 1.5; color: var(--sub); font-weight: 700; }
+    .tipos-titulo { margin: 26px 0 10px; font-size: 13px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; color: var(--apagado); }
+    .tipos { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tipo { display: inline-flex; align-items: center; gap: 9px; padding: 7px 13px 7px 7px; border-radius: 13px; background: var(--vidro); border: 1px solid var(--vidro-borda); font-weight: 800; font-size: 14px; color: #fff; }
+    .tipo b { display: grid; place-items: center; min-width: 30px; height: 30px; border-radius: 9px; font-family: "Archivo Narrow", sans-serif; font-size: 17px; color: #fff; background: var(--cor); }
+
+    /* ===================== ANDAMENTO ===================== */
+    .secao--andamento { background: radial-gradient(80% 60% at 85% 0%, rgba(124, 58, 237, .18), transparent 60%), #0A1D36; }
+    .linha-tempo { position: relative; margin: 56px 0 0; list-style: none; padding: 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; }
+    .linha-tempo::before { content: ""; position: absolute; left: 7%; right: 7%; top: 25px; height: 6px; border-radius: 6px; background: rgba(255, 255, 255, .1); }
+    .linha-tempo::after { content: ""; position: absolute; left: 7%; top: 25px; height: 6px; border-radius: 6px; width: 43%; background: linear-gradient(90deg, var(--menta), var(--sol)); box-shadow: 0 0 16px rgba(255, 201, 74, .5); transform-origin: left; transform: scaleX(0); transition: transform 1.6s .2s cubic-bezier(.2, .8, .2, 1); }
+    .linha-tempo.visivel::after { transform: scaleX(1); }
+    .etapa { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .etapa__bola { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: #0A1D36; border: 3px solid rgba(255, 255, 255, .18); color: var(--apagado); font-weight: 1000; font-size: 18px; }
+    .etapa__bola svg { width: 24px; height: 24px; }
+    .etapa--feita .etapa__bola { background: var(--menta); border-color: var(--menta); color: #04261C; }
+    .etapa--agora .etapa__bola { background: var(--sol); border-color: #FFE29A; color: #2B1A00; animation: chamar 2s ease-out infinite; }
+    @keyframes chamar { 0% { box-shadow: 0 0 0 0 rgba(255, 201, 74, .6); } 100% { box-shadow: 0 0 0 18px rgba(255, 201, 74, 0); } }
+    .etapa__quando { margin-top: 12px; font-size: 12px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; color: var(--apagado); }
+    .etapa--feita .etapa__quando { color: var(--menta); }
+    .etapa--agora .etapa__quando { color: var(--sol); }
+    .etapa__nome { margin-top: 4px; font-size: 15.5px; font-weight: 900; line-height: 1.25; }
+    .etapa__texto { margin-top: 6px; font-size: 13.5px; line-height: 1.45; color: var(--sub); font-weight: 700; }
+    .selo-agora { display: inline-block; white-space: nowrap; margin-top: 8px; padding: 4px 10px; border-radius: 999px; background: rgba(255, 201, 74, .16); border: 1px solid rgba(255, 201, 74, .5); color: var(--sol); font-size: 11.5px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
+
+    .lotes { margin-top: 56px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .lote { position: relative; overflow: hidden; padding: 26px; border-radius: var(--raio); background: linear-gradient(160deg, rgba(255, 255, 255, .08), rgba(255, 255, 255, .02)); border: 1px solid var(--vidro-borda); }
+    .lote__topo { display: flex; align-items: center; gap: 14px; }
+    .lote__num { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 16px; background: var(--cor); font-weight: 1000; font-size: 28px; color: #fff; box-shadow: 0 10px 24px rgba(0, 0, 0, .3); }
+    .lote h3 { margin: 0; font-size: 23px; font-weight: 1000; letter-spacing: -.01em; }
+    .lote__dados { margin-top: 2px; font-size: 14.5px; font-weight: 800; color: var(--apagado); }
+    .lote p { margin: 16px 0 0; font-size: 15.5px; line-height: 1.55; color: var(--sub); font-weight: 700; position: relative; }
+    .lote p strong { color: #fff; }
+    .lote__desenho { position: absolute; right: -28px; bottom: -28px; width: 160px; opacity: .08; }
+    .fonte { margin-top: 22px; font-size: 13.5px; color: var(--apagado); font-weight: 700; line-height: 1.6; }
+    .fonte a { color: var(--sub); }
+
+    /* ===================== FECHO ===================== */
+    .fecho { position: relative; overflow: hidden; padding: 100px 24px 40px; text-align: center; background: radial-gradient(70% 80% at 50% 100%, rgba(255, 159, 28, .3), transparent 65%), linear-gradient(180deg, #0A1D36, var(--noite)); }
+    .fecho h2 { margin: 0 auto; max-width: 820px; font-size: clamp(34px, 6vw, 64px); line-height: 1.02; font-weight: 1000; letter-spacing: -.035em; }
+    .fecho h2 span { color: var(--sol); }
+    .recursos { list-style: none; margin: 34px auto 0; padding: 0; max-width: 900px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .recursos li { padding: 20px 14px; border-radius: 20px; background: var(--vidro); border: 1px solid var(--vidro-borda); font-weight: 900; font-size: 15.5px; }
+    .recursos svg { display: block; width: 34px; height: 34px; margin: 0 auto 10px; }
+    .recursos small { display: block; margin-top: 4px; font-size: 13px; font-weight: 700; color: var(--sub); }
+    .onibus-fim { display: block; width: min(520px, 92%); margin: 50px auto 0; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); }
+    .vai { animation: atravessar 11s linear infinite; }
+    @keyframes atravessar { from { transform: translateX(-220px); } to { transform: translateX(540px); } }
+    .roda { transform-box: fill-box; transform-origin: center; animation: girar .7s linear infinite; }
+    @keyframes girar { to { transform: rotate(360deg); } }
+    .rodape { margin: 54px auto 0; max-width: 760px; font-size: 13.5px; line-height: 1.7; color: var(--apagado); font-weight: 700; }
+    .rodape a { color: #fff; text-decoration: none; border-bottom: 2px solid rgba(255, 201, 74, .5); }
+    .rodape a:hover { border-color: var(--sol); }
+    .coracao { color: var(--coral); }
+
+    /* entrada e aparecer ao rolar */
+    .entra { animation: entrar 1s cubic-bezier(.2, .8, .2, 1) both; }
+    @keyframes entrar { from { opacity: 0; transform: translateY(30px) scale(.98); } }
+    .js .surge { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s cubic-bezier(.2, .8, .2, 1); }
+    .js .surge.visivel { opacity: 1; transform: none; }
+
+    /* ===================== TELAS MENORES ===================== */
+    @media (max-width: 960px) {
+      .numeros { grid-template-columns: 1fr 1fr; }
+      .como { grid-template-columns: 1fr; }
+      .linha-tempo { grid-template-columns: 1fr; gap: 0; }
+      .linha-tempo::before { left: 25px; right: auto; top: 28px; bottom: 28px; width: 6px; height: auto; }
+      .linha-tempo::after { left: 25px; top: 28px; width: 6px; height: 46%; transform-origin: top; transform: scaleY(0); }
+      .linha-tempo.visivel::after { transform: scaleY(1); }
+      .etapa { flex-direction: row; align-items: flex-start; text-align: left; gap: 16px; padding-bottom: 24px; }
+      .etapa__bola { flex: none; }
+      .etapa__corpo { padding-top: 2px; }
+      .etapa__quando { margin-top: 0; }
+      .lotes { grid-template-columns: 1fr; }
+      .recursos { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 560px) {
+      .secao { padding: 72px 18px; }
+      .topo { padding: 16px 18px 0; }
+      .topo__link { display: none; }
+      .heroi { padding: 14px 18px 30px; }
+      .numeros { grid-template-columns: 1fr; }
+      .titulo { margin-top: 26px; }
+      .selo { font-size: 12px; letter-spacing: .04em; padding: 7px 13px 7px 12px; gap: 10px; }
+      /* celular: fundo mais leve de desenhar (sem brilho nas linhas e luzes paradas) */
+      .aurora { filter: blur(48px); }
+      .aurora span { animation: none; mix-blend-mode: normal; }
+      .malha .rota { filter: none; stroke-width: 3.6; }
+      .diagrama .rot { font-size: 24px; letter-spacing: 1px; }
+      .diagrama .rot-term { font-size: 26px; }
+      .botao { width: 100%; justify-content: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .js .surge { opacity: 1; transform: none; }
+      .linha-tempo::after { transform: none !important; }
+      .viajante { offset-distance: 44%; }
+      .moeda { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <script>document.documentElement.className = 'js';</script>
+  <a class="pular" href="#rede">Pular para "A nova rede em 1 minuto"</a>
+
+  <!-- ===================== ABERTURA ===================== -->
+  <header class="abertura">
+    <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+    <svg class="malha" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g class="rua">
+        <path d="M-20 120 L1460 160"/><path d="M-20 300 L1460 260"/><path d="M-20 470 L1460 500"/><path d="M-20 660 L1460 620"/><path d="M-20 820 L1460 850"/>
+        <path d="M140 -20 L180 920"/><path d="M380 -20 L340 920"/><path d="M620 -20 L660 920"/><path d="M860 -20 L820 920"/><path d="M1100 -20 L1140 920"/><path d="M1320 -20 L1290 920"/>
+        <path d="M-20 900 C 300 700, 500 640, 760 420 S 1200 120, 1460 60"/>
+      </g>
+      <path class="rota rota--a" d="M-20 760 C 220 720, 320 600, 520 560 S 820 470, 980 330 S 1260 170, 1460 140"/>
+      <path class="rota rota--b" d="M60 -20 C 120 180, 250 300, 360 380 S 560 560, 760 600 S 1180 640, 1460 760"/>
+      <path class="rota rota--c" d="M-20 230 C 260 260, 420 200, 640 250 S 1000 420, 1180 460 S 1380 520, 1460 520"/>
+      <path class="rota rota--d" d="M1180 920 C 1120 760, 1000 700, 880 640 S 700 520, 640 380 S 600 120, 560 -20"/>
+      <circle class="pto" cx="520" cy="560" r="7"/><circle class="pto pto--pulso" cx="520" cy="560" r="7"/>
+      <circle class="pto" cx="980" cy="330" r="7"/>
+      <circle class="pto" cx="360" cy="380" r="7"/>
+      <circle class="pto" cx="760" cy="600" r="7"/><circle class="pto pto--pulso" cx="760" cy="600" r="7" style="animation-delay:-1s"/>
+      <circle class="pto" cx="640" cy="250" r="7"/>
+      <circle class="pto" cx="1180" cy="460" r="7"/><circle class="pto pto--pulso" cx="1180" cy="460" r="7" style="animation-delay:-1.8s"/>
+      <circle class="pto" cx="880" cy="640" r="7"/>
+    </svg>
+    <div class="vinheta" aria-hidden="true"></div>
+    <div class="grao" aria-hidden="true"></div>
+
+    <div class="topo">
+      <span class="marca" role="img" aria-label="BuzuRota">
+        <span class="marca__placa" aria-hidden="true">BUZU</span><span class="marca__nome" aria-hidden="true">Rota</span>
+      </span>
+      <a class="topo__link" href="#andamento">Em que pé está a licitação?</a>
+    </div>
+
+    <div class="heroi">
+      <span class="selo entra"><span class="selo__ponto" aria-hidden="true"></span>Nova rede de ônibus • Natal/RN</span>
+
+      <h1 class="titulo"><span class="titulo__em entra" style="animation-delay:.15s">Em</span><span class="titulo__breve entra" style="animation-delay:.3s">breve</span></h1>
+      <p class="frase entra" style="animation-delay:.5s">Natal vai <em>mudar de rota.</em></p>
+      <p class="subfrase entra" style="animation-delay:.62s">Vem aí uma rede de ônibus nova, com <strong>85 linhas</strong> e ônibus passando bem mais vezes. O <strong>BuzuRota</strong> vai te mostrar qual ônibus pegar, onde descer e como chegar a qualquer lugar da cidade.</p>
+      <div class="acoes entra" style="animation-delay:.74s">
+        <a class="botao botao--sol" href="#rede">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+          Entenda a nova rede
+        </a>
+        <a class="botao botao--vidro" href="https://instagram.com/euesly7" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+          Acompanhe o lançamento
+        </a>
+      </div>
+      <a class="rolar-dica entra" style="animation-delay:1s" href="#rede" aria-hidden="true" tabindex="-1"><i></i>role para baixo</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================== A NOVA REDE EM 1 MINUTO ===================== -->
+    <section class="secao secao--rede" id="rede" aria-labelledby="t-rede">
+      <div class="secao__miolo">
+        <div class="surge">
+          <span class="chamada">A nova rede em 1 minuto</span>
+          <h2 id="t-rede">Mais linhas. Mais ônibus. <span>Menos espera.</span></h2>
+          <p class="secao__intro">Natal está escolhendo, por licitação, as empresas que vão operar os ônibus da cidade pelos próximos <strong>15 anos</strong>. Junto com elas chega uma rede de linhas reorganizada, que junta as linhas de hoje e o Sistema Opcional numa rede só. Veja o que muda:</p>
+        </div>
+
+        <div class="numeros">
+          <div class="numero surge" style="--cor: var(--sol)">
+            <div class="numero__rotulo">Linhas</div>
+            <div class="numero__antes">hoje: <s>54</s></div>
+            <div class="numero__valor" data-contar="85">85</div>
+            <div class="numero__texto">De bairro, estruturais, regionais, diretas e Corujão.</div>
+          </div>
+          <div class="numero surge" style="--cor: var(--menta)">
+            <div class="numero__rotulo">Viagens por dia útil</div>
+            <div class="numero__antes">hoje: <s>cerca de 1.800</s></div>
+            <div class="numero__valor" data-contar="3146">3.146</div>
+            <div class="numero__texto">74% a mais de viagens todos os dias.</div>
+          </div>
+          <div class="numero surge" style="--cor: var(--ciano)">
+            <div class="numero__rotulo">Espera média</div>
+            <div class="numero__antes">hoje: <s>mais de 30 min</s></div>
+            <div class="numero__valor">~<span data-contar="12">12</span><small>min</small></div>
+            <div class="numero__texto">É a expectativa da STTU para o tempo no ponto.</div>
+          </div>
+          <div class="numero surge" style="--cor: var(--coral)">
+            <div class="numero__rotulo">Integração</div>
+            <div class="numero__antes">com o cartão</div>
+            <div class="numero__valor"><span data-contar="90">90</span><small>min</small></div>
+            <div class="numero__texto">Até 3 integrações em 90 minutos pagando uma passagem só.</div>
+          </div>
+        </div>
+
+        <div class="como">
+          <figure class="diagrama surge">
+            <svg viewBox="0 0 700 330" role="img" aria-labelledby="t-diagrama">
+              <title id="t-diagrama">Como a nova rede funciona: a linha de bairro leva você até o terminal; lá você troca, sem pagar de novo, para a linha estrutural, que segue pelas grandes avenidas.</title>
+              <defs>
+                <pattern id="pontilhado" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="rgba(255,255,255,.09)"/></pattern>
+              </defs>
+              <rect width="700" height="330" rx="18" fill="url(#pontilhado)"/>
+              <text x="30" y="46" class="t rot" font-size="15" fill="#8BA6C6" letter-spacing="2">SEU BAIRRO</text>
+              <text x="330" y="46" text-anchor="middle" class="t rot" font-size="15" fill="#8BA6C6" letter-spacing="2">TERMINAL</text>
+              <text x="670" y="46" text-anchor="end" class="t rot" font-size="15" fill="#8BA6C6" letter-spacing="2">SEU DESTINO</text>
+              <g stroke="rgba(255,255,255,.12)" stroke-width="2" fill="none">
+                <path d="M30 210 H190"/><path d="M30 290 H190"/><path d="M70 170 V310"/><path d="M140 170 V310"/>
+                <path d="M520 70 H680"/><path d="M520 150 H680"/><path d="M560 60 V170"/><path d="M630 60 V170"/>
+              </g>
+              <path d="M330 190 C 300 250, 260 280, 230 330" fill="none" stroke="#4FC3F7" stroke-width="6" stroke-linecap="round" opacity=".6"/>
+              <path d="M330 190 C 370 240, 420 270, 470 330" fill="none" stroke="#2DD4A7" stroke-width="6" stroke-linecap="round" opacity=".6"/>
+              <path d="M70 250 C 120 250, 150 205, 210 190 L 330 190" fill="none" stroke="#FF5A6E" stroke-width="9" stroke-linecap="round"/>
+              <path d="M330 190 C 420 190, 470 120, 560 110 L 640 110" fill="none" stroke="#FFC94A" stroke-width="13" stroke-linecap="round"/>
+              <path d="M330 190 C 420 190, 470 120, 560 110 L 640 110" fill="none" stroke="#071629" stroke-width="2" stroke-dasharray="10 12" stroke-linecap="round"/>
+              <rect x="282" y="160" width="96" height="60" rx="14" fill="#0C2240" stroke="#fff" stroke-width="3"/>
+              <text x="330" y="250" text-anchor="middle" class="t rot-term" font-size="17" fill="#fff" stroke="#06142A" stroke-width="7" stroke-linejoin="round" paint-order="stroke">Terminal</text>
+              <circle cx="70" cy="250" r="12" fill="#071629" stroke="#FF5A6E" stroke-width="4"/>
+              <path d="M640 72 c-12 0 -21 9 -21 20 c0 15 21 34 21 34 s21 -19 21 -34 c0 -11 -9 -20 -21 -20z" fill="#FF5A6E"/>
+              <circle cx="640" cy="92" r="7" fill="#fff"/>
+              <g class="t"><rect x="150" y="222" width="44" height="28" rx="8" fill="#FF5A6E"/><text x="172" y="242" text-anchor="middle" font-size="16" fill="#fff">B</text></g>
+              <g class="t"><rect x="438" y="112" width="44" height="28" rx="8" fill="#FFC94A"/><text x="460" y="132" text-anchor="middle" font-size="16" fill="#1A1300">E</text></g>
+              <g class="viajante">
+                <circle r="14" fill="#fff" stroke="#FFC94A" stroke-width="3"/>
+                <circle cy="-3" r="4" fill="#12355B"/><path d="M-6 8 a6 5 0 0 1 12 0z" fill="#12355B"/>
+              </g>
+              <g class="moeda">
+                <rect x="234" y="96" width="192" height="44" rx="22" fill="#2DD4A7"/>
+                <text x="330" y="125" text-anchor="middle" class="t" font-size="19" fill="#04261C">Troca sem pagar</text>
+              </g>
+            </svg>
+            <figcaption class="diagrama__legenda"><span>Uma passagem: <strong>R$ 5,20</strong></span><span>Domingo: <strong>grátis</strong></span></figcaption>
+          </figure>
+
+          <div class="surge">
+            <ol class="passos">
+              <li style="--cor: var(--coral)"><div><strong>Pegue a linha do seu bairro</strong><span>As linhas de bairro passam perto de casa e levam até o terminal mais próximo.</span></div></li>
+              <li style="--cor: var(--menta)"><div><strong>Troque no terminal, sem pagar de novo</strong><span>Com o cartão, são até 3 integrações em 90 minutos por uma passagem só.</span></div></li>
+              <li style="--cor: var(--sol)"><div><strong>Siga pelas grandes avenidas</strong><span>As linhas estruturais saem dos terminais e ligam as regiões da cidade.</span></div></li>
+            </ol>
+            <p class="tipos-titulo">A letra diz o tipo de linha</p>
+            <div class="tipos">
+              <span class="tipo" style="--cor:#E1515B"><b>B</b>Bairro</span>
+              <span class="tipo" style="--cor:#C98A00"><b>E</b>Estrutural</span>
+              <span class="tipo" style="--cor:#7C3AED"><b>R</b>Regional</span>
+              <span class="tipo" style="--cor:#1E5FAF"><b>D</b>Direta</span>
+              <span class="tipo" style="--cor:#0E9F6E"><b>C</b>Corujão</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== EM QUE PÉ ESTÁ ===================== -->
+    <section class="secao secao--andamento" id="andamento" aria-labelledby="t-andamento">
+      <div class="secao__miolo">
+        <div class="surge">
+          <span class="chamada">Em que pé está</span>
+          <h2 id="t-andamento">A licitação já chegou <span>na hora do preço.</span></h2>
+          <p class="secao__intro">É uma disputa pública, feita em etapas. Os documentos das empresas já foram analisados; agora vem a parte do preço. Depois disso, é assinar os contratos e preparar os ônibus para a nova rede começar a rodar.</p>
+        </div>
+
+        <ol class="linha-tempo surge">
+          <li class="etapa etapa--feita">
+            <span class="etapa__bola"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span>
+            <div class="etapa__corpo"><div class="etapa__quando">Feito</div><div class="etapa__nome">Edital publicado</div><div class="etapa__texto">Regras e rede de linhas abertas para qualquer interessado.</div></div>
+          </li>
+          <li class="etapa etapa--feita">
+            <span class="etapa__bola"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span>
+            <div class="etapa__corpo"><div class="etapa__quando">4 de novembro</div><div class="etapa__nome">Entrega dos envelopes</div><div class="etapa__texto">7 participantes entregaram propostas para os dois lotes.</div></div>
+          </li>
+          <li class="etapa etapa--feita">
+            <span class="etapa__bola"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span>
+            <div class="etapa__corpo"><div class="etapa__quando">8 de dezembro</div><div class="etapa__nome">Documentos analisados</div><div class="etapa__texto">4 participantes seguem na disputa.</div></div>
+          </li>
+          <li class="etapa etapa--agora">
+            <span class="etapa__bola">4</span>
+            <div class="etapa__corpo"><div class="etapa__quando">16 de dezembro</div><div class="etapa__nome">Propostas de preço</div><div class="etapa__texto">Abertas em sessão presencial no Parque da Cidade.</div><span class="selo-agora" id="selo-precos">Próxima etapa</span></div>
+          </li>
+          <li class="etapa">
+            <span class="etapa__bola">5</span>
+            <div class="etapa__corpo"><div class="etapa__quando">Previsto para 2027</div><div class="etapa__nome">Contratos assinados</div><div class="etapa__texto">A Prefeitura assina com a vencedora de cada lote.</div></div>
+          </li>
+          <li class="etapa">
+            <span class="etapa__bola">6</span>
+            <div class="etapa__corpo"><div class="etapa__quando">Até 180 dias</div><div class="etapa__nome">Preparação</div><div class="etapa__texto">Garagens, ônibus e equipes se preparam.</div></div>
+          </li>
+          <li class="etapa">
+            <span class="etapa__bola"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M8 21v-3M16 21v-3"/></svg></span>
+            <div class="etapa__corpo"><div class="etapa__quando">15 anos de contrato</div><div class="etapa__nome">Nova rede rodando</div><div class="etapa__texto">E o BuzuRota já vai estar pronto para te guiar.</div></div>
+          </li>
+        </ol>
+
+        <div class="lotes">
+          <article class="lote surge" style="--cor: #1E5FAF">
+            <div class="lote__topo"><span class="lote__num">1</span><div><h3>Zona Norte</h3><div class="lote__dados">36 linhas • 184 ônibus</div></div></div>
+            <p>Seguem na disputa <strong>Atlântico Transportes</strong>, <strong>PFC Holding</strong> e <strong>Transnacional</strong>. Como são três, haverá disputa de lances: vence quem aceitar o menor valor por passageiro.</p>
+            <svg class="lote__desenho" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" aria-hidden="true"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M8 21v-3M16 21v-3"/></svg>
+          </article>
+          <article class="lote surge" style="--cor: #C98A00">
+            <div class="lote__topo"><span class="lote__num">2</span><div><h3>Sul, Leste e Oeste</h3><div class="lote__dados">49 linhas • 220 ônibus</div></div></div>
+            <p>Só o <strong>Consórcio Unitrans</strong> seguiu na disputa. A proposta de preço dele ainda precisa ser aberta e aprovada pela comissão.</p>
+            <svg class="lote__desenho" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" aria-hidden="true"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M8 21v-3M16 21v-3"/></svg>
+          </article>
+        </div>
+        <p class="fonte surge">Concorrência Pública nº 11.001/2026, conduzida pela Prefeitura do Natal e pela STTU. Datas e resultados divulgados no Diário Oficial do Município. Acompanhe no <a href="https://www.portaldecomprasnatal.com.br/" target="_blank" rel="noopener noreferrer">Portal de Compras de Natal</a>.</p>
+      </div>
+    </section>
+
+    <!-- ===================== FECHO ===================== -->
+    <section class="fecho" aria-labelledby="t-fecho">
+      <h2 id="t-fecho" class="surge">Quando a rede nova chegar, <span>você já vai saber qual ônibus pegar.</span></h2>
+      <ul class="recursos surge">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#FFC94A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Como chegar<small>de onde você está até onde vai</small></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#FF5A6E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M8 21v-3M16 21v-3"/></svg>Todas as linhas<small>trajeto, frequência e tarifa</small></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#4FC3F7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>Mapa das paradas<small>quais ônibus passam em cada uma</small></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#2DD4A7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg>App para celular<small>a rede inteira no bolso</small></li>
+      </ul>
+
+      <svg class="onibus-fim" viewBox="0 0 520 96" aria-hidden="true">
+        <rect x="0" y="88" width="520" height="4" rx="2" fill="rgba(255,255,255,.12)"/>
+        <g class="vai">
+          <rect x="0" y="26" width="200" height="56" rx="14" fill="#12355B" stroke="#2C5B92" stroke-width="3"/>
+          <rect x="0" y="68" width="200" height="7" fill="#FF5A6E"/>
+          <rect x="12" y="38" width="30" height="20" rx="5" fill="#BFE3FF"/><rect x="48" y="38" width="30" height="20" rx="5" fill="#BFE3FF"/>
+          <rect x="84" y="38" width="30" height="20" rx="5" fill="#BFE3FF"/><rect x="120" y="38" width="30" height="20" rx="5" fill="#BFE3FF"/>
+          <rect x="160" y="36" width="32" height="28" rx="5" fill="#BFE3FF"/>
+          <rect x="150" y="29" width="44" height="6" rx="2" fill="#050B14"/><rect x="153" y="30" width="38" height="4" rx="1" fill="#FFB01F"/>
+          <circle cx="196" cy="72" r="4" fill="#FFF2B3"/>
+          <g class="roda"><circle cx="44" cy="82" r="12" fill="#050B14"/><circle cx="44" cy="82" r="5" fill="#C4D6EC"/></g>
+          <g class="roda"><circle cx="156" cy="82" r="12" fill="#050B14"/><circle cx="156" cy="82" r="5" fill="#C4D6EC"/></g>
+        </g>
+      </svg>
+
+      <footer class="rodape">
+        <p>O BuzuRota é um projeto independente, feito por passageiros de Natal. Não temos vínculo com a Prefeitura do Natal nem com a STTU.</p>
+        <p>Feito com <span class="coracao" aria-hidden="true">♥</span><span class="so-leitor">carinho</span> por
+          <a href="https://instagram.com/euesly7" target="_blank" rel="noopener noreferrer">@euesly7</a> e
+          <a href="https://instagram.com/oi.felipinho" target="_blank" rel="noopener noreferrer">@oi.felipinho</a>. Siga para saber a data do lançamento.</p>
+      </footer>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var semMovimento = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Propostas de preço: "próxima etapa" até 16/12; depois, "em análise"
+      var hoje = new Date();
+      if (hoje.getMonth() === 11 && hoje.getDate() > 16) {
+        var selo = document.getElementById('selo-precos');
+        if (selo) selo.textContent = 'Em análise';
+      }
+
+      var fmt = new Intl.NumberFormat('pt-BR');
+      function contar(el) {
+        var alvo = Number(el.getAttribute('data-contar'));
+        if (!alvo || semMovimento) return;
+        var inicio = null;
+        function passo(t) {
+          if (inicio === null) inicio = t;
+          var p = Math.min(1, (t - inicio) / 1400);
+          el.textContent = fmt.format(Math.round(alvo * (1 - Math.pow(1 - p, 3))));
+          if (p < 1) requestAnimationFrame(passo);
+        }
+        el.textContent = '0';
+        requestAnimationFrame(passo);
+      }
+
+      var itens = document.querySelectorAll('.surge');
+      if (!('IntersectionObserver' in window) || semMovimento) {
+        itens.forEach(function (el) { el.classList.add('visivel'); });
+        return;
+      }
+      var obs = new IntersectionObserver(function (entradas) {
+        entradas.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          en.target.classList.add('visivel');
+          en.target.querySelectorAll('[data-contar]').forEach(contar);
+          if (en.target.hasAttribute('data-contar')) contar(en.target);
+          obs.unobserve(en.target);
+        });
+      }, { threshold: 0.15 });
+      itens.forEach(function (el) { obs.observe(el); });
+    })();
+  </script>
+</body>
+</html>

@@ -605,3 +605,17 @@ tr.linha-hoje td { background: var(--destaque-suave); }
 .emp-membro__linha { display: flex; gap: 6px; }
 .emp-membro__linha input { flex: 1; min-width: 0; }
 .emp-membro__linha input[data-m="participacao"], .emp-membro__linha input[data-m="cnpj"] { flex: 0 0 34%; }
+
+/* Visão geral: lançamento do site (modo "Em breve") */
+.cartao-site { border-left: 6px solid var(--destaque); margin-bottom: 16px; }
+.cartao-site--fechado { border-left-color: #E0A100; }
+.cartao-site--aberto { border-left-color: #16A34A; }
+.cartao-site__topo { display: flex; gap: 12px; align-items: flex-start; }
+.cartao-site__topo h2 { margin: 0; }
+.cartao-site__icone { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-size: 19px; color: #fff; background: #E0A100; }
+.cartao-site--aberto .cartao-site__icone { background: #16A34A; }
+.cartao-site .acoes-form { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.cartao-site__opcoes { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--borda, #d5dde8); }
+.cartao-site__aparelho { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: rgba(22, 163, 74, .1); }
+.cartao-site__aparelho--visitante { background: rgba(224, 161, 0, .14); }
+.cartao-site__opcoes .campo-check { display: inline-flex; flex-direction: row; align-items: center; gap: 8px; margin: 0; }

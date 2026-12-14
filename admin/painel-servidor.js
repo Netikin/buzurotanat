@@ -376,7 +376,89 @@ function criarPainel(opcoes) {
   }
   const timerEstat = setInterval(gravarEstatisticas, 30000);
   timerEstat.unref?.();
+  // ----- Modo "Em breve": site fechado ao público, aberto para a equipe -----
+  // Quem entra no painel recebe um "passe" assinado (cookie buzu_previa, 90 dias) que libera o site
+  // completo naquele aparelho, mesmo depois que a sessão do painel expira.
+  const CONFIG_SITE_PADRAO = { emBreve: true, liberarApp: true };
+  const COOKIE_PREVIA = 'buzu_previa';
+  const DURACAO_PREVIA_SEG = 90 * 24 * 60 * 60;
+  let cacheConfigSite = null;
+
+  function lerConfigSite() {
+    if (cacheConfigSite) return cacheConfigSite;
+    let c = armazem.lerJson('site-config.json', null);
+    if (!c || typeof c !== 'object') c = {};
+    if (!c.segredo) {
+      c = { ...CONFIG_SITE_PADRAO, ...c, segredo: crypto.randomBytes(32).toString('hex') };
+      armazem.gravarJson('site-config.json', c);
+    }
+    cacheConfigSite = { ...CONFIG_SITE_PADRAO, ...c };
+    return cacheConfigSite;
+  }
+
+  function gravarConfigSite(c) {
+    armazem.gravarJson('site-config.json', c);
+    cacheConfigSite = { ...CONFIG_SITE_PADRAO, ...c };
+  }
+
+  function assinaturaPrevia(segredo, expira) {
+    return crypto.createHmac('sha256', segredo).update(`previa.${expira}`).digest('base64url');
+  }
+
+  function previaValida(req, cfg) {
+    const valor = lerCookie(req, COOKIE_PREVIA);
+    const m = /^(\d{10})\.([A-Za-z0-9_-]{43})$/.exec(valor);
+    if (!m || Number(m[1]) * 1000 < Date.now()) return false;
+    const esperado = Buffer.from(assinaturaPrevia(cfg.segredo, m[1]));
+    const recebido = Buffer.from(m[2]);
+    return esperado.length === recebido.length && crypto.timingSafeEqual(esperado, recebido);
+  }
+
+  function cookiePrevia(req, cfg) {
+    const expira = Math.floor(Date.now() / 1000) + DURACAO_PREVIA_SEG;
+    const seguro = ehHttps(req) ? '; Secure' : '';
+    // Lax (e não Strict): o passe vale também ao abrir o site por um link do WhatsApp
+    return `${COOKIE_PREVIA}=${expira}.${assinaturaPrevia(cfg.segredo, String(expira))}; HttpOnly${seguro}; SameSite=Lax; Path=/; Max-Age=${DURACAO_PREVIA_SEG}`;
+  }
+
+  // "Ver como visitante": este aparelho passa a ver a tela "Em breve", mesmo logado no painel
+  const COOKIE_VISITANTE = 'buzu_visitante';
+  const ehModoVisitante = req => lerCookie(req, COOKIE_VISITANTE) === '1';
+  function cookieVisitante(req, ativo) {
+    const seguro = ehHttps(req) ? '; Secure' : '';
+    return ativo
+      ? `${COOKIE_VISITANTE}=1; HttpOnly${seguro}; SameSite=Lax; Path=/; Max-Age=${30 * 24 * 60 * 60}`
+      : `${COOKIE_VISITANTE}=; HttpOnly${seguro}; SameSite=Lax; Path=/; Max-Age=0`;
+  }
+  function cookiePreviaApagado(req) {
+    const seguro = ehHttps(req) ? '; Secure' : '';
+    return `${COOKIE_PREVIA}=; HttpOnly${seguro}; SameSite=Lax; Path=/; Max-Age=0`;
+  }
+
+  /** App de celular (React Native): não é um navegador */
+  function ehAppCelular(req) {
+    const ua = String(req.headers['user-agent'] || '');
+    return !/mozilla/i.test(ua) && /(okhttp|cfnetwork|expo|buzurota)/i.test(ua);
+  }
+
+  /**
+   * O site completo pode ser entregue para esta requisição?
+   * Equipe logada no painel ganha (ou renova) o passe deste aparelho.
+   */
+  function acessoAoSite(req, res) {
+    const cfg = lerConfigSite();
+    if (!cfg.emBreve) return true;
+    if (ehModoVisitante(req)) return false;
+    if (obterSessao(req)) {
+      if (!previaValida(req, cfg)) res.setHeader('Set-Cookie', cookiePrevia(req, cfg));
+      return true;
+    }
+    if (previaValida(req, cfg)) return true;
+    return Boolean(cfg.liberarApp && ehAppCelular(req));
+  }
+
   function recarregarEstado() {
+    cacheConfigSite = null;
     const carregado = armazem.lerJson('estatisticas.json', { dias: {} });
     estatisticas = carregado && typeof carregado.dias === 'object' ? carregado : { dias: {} };
     estatisticasSujas = false;
@@ -1443,6 +1525,59 @@ function criarPainel(opcoes) {
         return true;
       }
 
+      if (p === '/api/painel/site' && metodo === 'GET') {
+        const cfg = lerConfigSite();
+        json(res, 200, {
+          ok: true,
+          emBreve: cfg.emBreve !== false,
+          liberarApp: cfg.liberarApp !== false,
+          modoVisitante: ehModoVisitante(req)
+        });
+        return true;
+      }
+
+      if (p === '/api/painel/site/visitante' && metodo === 'POST') {
+        const corpo = await lerCorpo(req, 1024);
+        const ativo = corpo.ativo === true;
+        const cfg = lerConfigSite();
+        // Visitante: apaga o passe e marca o aparelho. Voltar: tira a marca e dá um passe novo.
+        const cookies = ativo
+          ? [cookieVisitante(req, true), cookiePreviaApagado(req)]
+          : [cookieVisitante(req, false), cookiePrevia(req, cfg)];
+        json(res, 200, { ok: true, modoVisitante: ativo }, { 'Set-Cookie': cookies });
+        return true;
+      }
+
+      if (p === '/api/painel/site' && metodo === 'POST') {
+        const corpo = await lerCorpo(req, 4 * 1024);
+        const cfg = { ...lerConfigSite() };
+        const antes = cfg.emBreve;
+        if (typeof corpo.emBreve === 'boolean') cfg.emBreve = corpo.emBreve;
+        if (typeof corpo.liberarApp === 'boolean') cfg.liberarApp = corpo.liberarApp;
+        gravarConfigSite(cfg);
+        if (antes !== cfg.emBreve) {
+          registrarAuditoria(
+            cfg.emBreve ? 'SITE_EM_BREVE' : 'SITE_ABERTO',
+            ip,
+            cfg.emBreve ? 'Fechou o site para o público (tela "Em breve")' : 'Abriu o site para o público',
+            quem
+          );
+        } else {
+          registrarAuditoria('SITE_CONFIG', ip, `App de celular ${cfg.liberarApp ? 'liberado' : 'bloqueado'} durante o "Em breve"`, quem);
+        }
+        // Quem fez a mudança continua com acesso neste aparelho (a menos que esteja vendo como visitante)
+        json(res, 200, { ok: true, emBreve: cfg.emBreve, liberarApp: cfg.liberarApp }, ehModoVisitante(req) ? {} : { 'Set-Cookie': cookiePrevia(req, cfg) });
+        return true;
+      }
+
+      if (p === '/api/painel/site/desconectar' && metodo === 'POST') {
+        const cfg = { ...lerConfigSite(), segredo: crypto.randomBytes(32).toString('hex') };
+        gravarConfigSite(cfg);
+        registrarAuditoria('SITE_PASSES_REVOGADOS', ip, 'Tirou o acesso antecipado de todos os aparelhos', quem);
+        json(res, 200, { ok: true }, ehModoVisitante(req) ? {} : { 'Set-Cookie': cookiePrevia(req, cfg) });
+        return true;
+      }
+
       if (p === '/api/painel/notas' && metodo === 'GET') {
         json(res, 200, { ok: true, notas: lerNotas() });
         return true;
@@ -1746,6 +1881,7 @@ function criarPainel(opcoes) {
   return {
     tratar,
     obterSessao,
+    acessoAoSite,
     origemConfiavel,
     recarregarEstado,
     nomeUsuario: s => (s && usuarios.get(s.usuario)?.nome) || '',

@@ -309,6 +309,105 @@
   }
 
   // ---------------------------------------------------------------- abas
+  /** Lançamento do site: tela "Em breve" para o público, site completo para a equipe */
+  async function montarCartaoSite() {
+    const caixa = document.getElementById('cartao-site');
+    if (!caixa) return;
+    let cfg;
+    try {
+      cfg = await api('/api/painel/site');
+    } catch (err) {
+      caixa.innerHTML = '';
+      return;
+    }
+    const fechado = cfg.emBreve;
+    caixa.innerHTML = `
+      <section class="cartao cartao-site ${fechado ? 'cartao-site--fechado' : 'cartao-site--aberto'}" aria-labelledby="t-site">
+        <div class="cartao-site__topo">
+          <span class="cartao-site__icone" aria-hidden="true"><i class="bi bi-${fechado ? 'lock-fill' : 'globe2'}"></i></span>
+          <div>
+            <h2 id="t-site">${fechado ? 'Site fechado: o público vê a tela "Em breve"' : 'Site aberto para todo mundo'}</h2>
+            <p class="saude-sub">${
+              fechado
+                ? 'Só quem entra neste painel vê o site completo. O aparelho fica liberado por 90 dias, mesmo depois de sair do painel.'
+                : 'Qualquer pessoa com o endereço vê o site completo.'
+            }</p>
+          </div>
+        </div>
+        <div class="acoes-form">
+          ${
+            fechado
+              ? '<button type="button" class="btn btn--primario" id="site-abrir"><i class="bi bi-rocket-takeoff" aria-hidden="true"></i> Lançar: abrir o site para todos</button>'
+              : '<button type="button" class="btn" id="site-fechar"><i class="bi bi-lock" aria-hidden="true"></i> Voltar para "Em breve"</button>'
+          }
+          <a class="btn" href="/" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> Abrir o site</a>
+        </div>
+        ${
+          fechado
+            ? `<div class="cartao-site__aparelho${cfg.modoVisitante ? ' cartao-site__aparelho--visitante' : ''}">
+          <span><i class="bi bi-${cfg.modoVisitante ? 'person' : 'person-check'}" aria-hidden="true"></i> Neste aparelho: <strong>${
+            cfg.modoVisitante ? 'vendo como visitante (tela "Em breve")' : 'vendo o site completo'
+          }</strong></span>
+          ${
+            cfg.modoVisitante
+              ? '<button type="button" class="btn btn--peq btn--primario" id="site-visitante-sair"><i class="bi bi-unlock" aria-hidden="true"></i> Voltar a ver o site completo</button>'
+              : '<button type="button" class="btn btn--peq" id="site-visitante"><i class="bi bi-incognito" aria-hidden="true"></i> Ver como visitante</button>'
+          }
+        </div>`
+            : ''
+        }
+        ${
+          fechado
+            ? `<div class="cartao-site__opcoes">
+          <label class="campo-check"><input type="checkbox" id="site-app"${cfg.liberarApp ? ' checked' : ''}> Deixar o app de celular (versão beta) funcionando</label>
+          <button type="button" class="btn btn--peq btn--perigo" id="site-desconectar"><i class="bi bi-phone-vibrate" aria-hidden="true"></i> Tirar o acesso de todos os aparelhos</button>
+        </div>`
+            : ''
+        }
+      </section>`;
+
+    const salvar = async corpo => {
+      try {
+        await api('/api/painel/site', { metodo: 'POST', corpo });
+        toast('Pronto, alteração salva.');
+        montarCartaoSite();
+      } catch (err) {
+        toast(err.message, true);
+      }
+    };
+    document.getElementById('site-abrir')?.addEventListener('click', () => {
+      if (confirm('Abrir o site para todo mundo? Quem tiver o endereço passa a ver o site completo.')) salvar({ emBreve: false });
+    });
+    document.getElementById('site-fechar')?.addEventListener('click', () => {
+      if (confirm('Fechar o site? O público passa a ver só a tela "Em breve".')) salvar({ emBreve: true });
+    });
+    document.getElementById('site-app')?.addEventListener('change', e => salvar({ liberarApp: e.target.checked }));
+    const trocarVisitante = async ativo => {
+      try {
+        await api('/api/painel/site/visitante', { metodo: 'POST', corpo: { ativo } });
+        toast(
+          ativo
+            ? 'Pronto: neste aparelho, o site mostra a tela "Em breve". O painel continua funcionando.'
+            : 'Pronto: este aparelho voltou a ver o site completo.'
+        );
+        montarCartaoSite();
+      } catch (err) {
+        toast(err.message, true);
+      }
+    };
+    document.getElementById('site-visitante')?.addEventListener('click', () => trocarVisitante(true));
+    document.getElementById('site-visitante-sair')?.addEventListener('click', () => trocarVisitante(false));
+    document.getElementById('site-desconectar')?.addEventListener('click', async () => {
+      if (!confirm('Tirar o acesso antecipado de todos os aparelhos? Cada pessoa da equipe precisará entrar no painel de novo para ver o site. Este aparelho continua liberado.')) return;
+      try {
+        await api('/api/painel/site/desconectar', { metodo: 'POST', corpo: {} });
+        toast('Acesso dos outros aparelhos removido.');
+      } catch (err) {
+        toast(err.message, true);
+      }
+    });
+  }
+
   async function abaVisao() {
     const r = await api('/api/painel/resumo');
     const i = r.interacoes;
@@ -331,6 +430,7 @@
         : 'Linhas sem nenhum vínculo em linha_paradas.json.';
     alvo.innerHTML = `
       ${cabecalho(`Olá, ${usuarioAtual.nome}!`, 'Resumo do site, dos dados publicados e do servidor.')}
+      <div id="cartao-site"></div>
       <div class="grade grade--4">
         ${indicador('bi-people', 'Visitas hoje', fmtNum(i.visitasHoje), `${fmtNum(i.visitas7)} nos últimos 7 dias`)}
         ${indicador('bi-calendar3', 'Visitas em 30 dias', fmtNum(i.visitas30))}
@@ -413,6 +513,7 @@
           </dl>
         </section>
       </div>`;
+    montarCartaoSite();
     aplicarLarguras();
   }
 

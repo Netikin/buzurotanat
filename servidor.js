@@ -167,6 +167,54 @@ const painel = criarPainel({
   banco
 });
 
+/**
+ * Tela "Em breve" para quem não é da equipe. Só a página e o ícone ficam acessíveis;
+ * dados, scripts e as outras páginas respondem 403.
+ */
+const ARQ_EM_BREVE = path.join(RAIZ, 'em-breve.html');
+// /js/utils.js: usado pela tela de login do painel
+const LIVRES_EM_BREVE = new Set(['/favicon.svg', '/robots.txt', '/img/icone-512.png', '/img/apple-touch-icon.png', '/js/utils.js']);
+function responderEmBreve(req, res, urlObj) {
+  const caminho = urlObj.pathname;
+  if ((req.method === 'GET' || req.method === 'HEAD') && LIVRES_EM_BREVE.has(caminho)) {
+    const arq = path.join(RAIZ, caminho);
+    const tipo = MIME_TYPES[path.extname(arq).toLowerCase()] || 'application/octet-stream';
+    fs.readFile(arq, (err, buf) => {
+      if (err) {
+        res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+        res.end('Arquivo não encontrado');
+        return;
+      }
+      res.writeHead(200, { 'Content-Type': tipo, 'Cache-Control': 'public, max-age=3600' });
+      res.end(req.method === 'HEAD' ? undefined : buf);
+    });
+    return;
+  }
+  const ext = path.extname(caminho).toLowerCase();
+  const ehPagina = (req.method === 'GET' || req.method === 'HEAD') && !caminho.startsWith('/api/') && (!ext || ext === '.html');
+  if (!ehPagina) {
+    if (caminho.startsWith('/api/')) {
+      responderJson(res, 403, { ok: false, erro: 'O BuzuRota ainda não foi lançado.' });
+    } else {
+      res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' });
+      res.end('O BuzuRota ainda não foi lançado.');
+    }
+    return;
+  }
+  fs.readFile(ARQ_EM_BREVE, (err, buf) => {
+    if (err) {
+      res.writeHead(503, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' });
+      res.end('BuzuRota — em breve.');
+      return;
+    }
+    // A tela "Em breve" na página inicial pode aparecer no Google (os outros endereços continuam fora:
+    // mostram a mesma tela, mas com noindex, e a página indica o endereço principal como canônico)
+    if (caminho === '/' || caminho === '/index.html') res.removeHeader('X-Robots-Tag');
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
+    res.end(req.method === 'HEAD' ? undefined : buf);
+  });
+}
+
 function sessaoEstaValida(req) {
   return Boolean(painel.obterSessao(req));
 }
@@ -363,8 +411,8 @@ const servidor = http.createServer(async (req, res) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('X-Frame-Options', 'SAMEORIGIN');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
-  // Site fora dos buscadores (Google, Bing etc.): só entra quem tiver o endereço.
-  // Vale para tudo que o servidor entrega (páginas, dados, imagens).
+  // Site fora dos buscadores (Google, Bing etc.). Vale para tudo que o servidor entrega
+  // (páginas, dados, imagens). Única exceção: a tela "Em breve" na página inicial.
   res.setHeader('X-Robots-Tag', 'noindex, nofollow, noarchive, nosnippet, noimageindex');
 
   let urlObj;
@@ -411,6 +459,12 @@ const servidor = http.createServer(async (req, res) => {
 
   // 1. Painel administrativo (login, endereço oculto, avisos, estatísticas anônimas)
   if (await painel.tratar(req, res, urlObj, ipCliente)) return;
+
+  // 1b. Modo "Em breve": o público vê só a tela de lançamento; a equipe (logada no painel) vê tudo
+  if (!painel.acessoAoSite(req, res)) {
+    responderEmBreve(req, res, urlObj);
+    return;
+  }
 
   // 2. Alterações nas rotas antigas de admin só valem vindas do próprio site (anti-CSRF)
   if (req.method === 'POST' && urlObj.pathname.startsWith('/api/') && !painel.origemConfiavel(req)) {

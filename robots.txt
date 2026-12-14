@@ -1,6 +1,6 @@
-# O BuzuRota não aparece em buscadores: todas as páginas respondem com "noindex".
-# O rastreamento continua liberado de propósito: se fosse bloqueado aqui, o Google não
-# conseguiria ler o "noindex" e poderia manter o endereço nos resultados.
+# Até o lançamento, só a tela "Em breve" da página inicial aparece nos buscadores.
+# As outras respostas do site vêm com "noindex". O rastreamento continua liberado de
+# propósito: se fosse bloqueado aqui, o Google não conseguiria ler o "noindex".
 User-agent: *
 Allow: /
 Disallow: /use-admin
