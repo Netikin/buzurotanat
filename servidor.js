@@ -363,6 +363,9 @@ const servidor = http.createServer(async (req, res) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('X-Frame-Options', 'SAMEORIGIN');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  // Site fora dos buscadores (Google, Bing etc.): só entra quem tiver o endereço.
+  // Vale para tudo que o servidor entrega (páginas, dados, imagens).
+  res.setHeader('X-Robots-Tag', 'noindex, nofollow, noarchive, nosnippet, noimageindex');
 
   let urlObj;
   try {

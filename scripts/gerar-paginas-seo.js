@@ -40,6 +40,7 @@ for (const linha of indice.linhas || []) {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
   <title>Linha ${linha.numero} - ${linha.nome} | Nova Rede de Ônibus de Natal</title>
   <meta name="description" content="Consulte o traçado, paradas e integrações da Linha ${linha.numero} (${linha.nome}) na nova rede de ônibus de Natal, prevista na licitação da STTU.">
   <meta property="og:title" content="Linha ${linha.numero} - ${linha.nome} | Nova Rede de Ônibus de Natal">
